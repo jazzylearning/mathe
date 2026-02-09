@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematik – Sekundarstufe A & Gymnasium Kanton Zürich</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" 
+            integrity="sha512-6FaAxxHuKuzaGHWnV00ftWqP3luSBRSopnNAA2RvQH1fOfnF/A1wOfiUWF7cLIOFcfb1dEhXwo5VG1DD2p1gel4w==" 
+            crossorigin="anonymous" referrerpolicy="no-referrer" async></script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+            options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+        };
+    </script>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-light: #e8f0fe;
+            --secondary: #34a853;
+            --accent: #ea4335;
+            --warning: #fbbc04;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #202124;
+            --text-light: #5f6368;
+            --border: #dadce0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+            --radius: 12px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+        /* Header */
+        .hero {
+            background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 50%, #1565c0 100%);
+            color: white;
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .hero h1 { font-size: 2.5em; margin-bottom: 10px; position: relative; }
+        .hero p { font-size: 1.2em; opacity: 0.9; position: relative; }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            position: relative;
+        }
+        /* Navigation */
+        .nav-container {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+        }
+        .nav-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--card-bg);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+        /* Main */
+        .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+        /* Section Cards */
+        .section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .section-header {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: background 0.2s;
+        }
+        .section-header:hover { background: var(--primary-light); }
+        .section-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+        .section-header h2 { flex: 1; font-size: 1.4em; }
+        .section-header .toggle {
+            font-size: 1.5em;
+            transition: transform 0.3s;
+            color: var(--text-light);
+        }
+        .section-header.open .toggle { transform: rotate(180deg); }
+        .section-body {
+            padding: 0 25px 25px;
+            display: none;
+        }
+        .section-body.open { display: block; }
+        /* Subsections */
+        .subsection {
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        .subsection h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.15em;
+        }
+        /* Formula boxes */
+        .formula-box {
+            background: #fff3e0;
+            border: 1px solid #ffcc02;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 12px 0;
+            position: relative;
+        }
+        .formula-box::before {
+            content: '📐';
+            position: absolute;
+            top: -10px; left: 10px;
+            background: #fff3e0;
+            padding: 0 5px;
+        }
+        .formula-box.important {
+            background: #fce4ec;
+            border-color: var(--accent);
+        }
+        .formula-box.important::before { content: '⭐'; background: #fce4ec; }
+        /* Example */
+        .example {
+            background: #e8f5e9;
+            border: 1px solid #81c784;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 12px 0;
+        }
+        .example::before { content: '💡 Beispiel'; font-weight: bold; display: block; margin-bottom: 8px; color: #2e7d32; }
+        /* Tip */
+        .tip {
+            background: #e3f2fd;
+            border: 1px solid #64b5f6;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 12px 0;
+        }
+        .tip::before { content: '💡 Tipp'; font-weight: bold; display: block; margin-bottom: 8px; color: #1565c0; }
+        /* Definition */
+        .definition {
+            background: #f3e5f5;
+            border: 1px solid #ce93d8;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 12px 0;
+        }
+        .definition::before { content: '📖 Definition'; font-weight: bold; display: block; margin-bottom: 8px; color: #7b1fa2; }
+        /* Exercise Section */
+        .exercises-container {
+            margin-top: 25px;
+            border-top: 2px solid var(--border);
+            padding-top: 20px;
+        }
+        .exercises-title {
+            font-size: 1.2em;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .exercise {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .exercise-header {
+            padding: 12px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        .exercise-header:hover { background: var(--primary-light); }
+        .exercise-num {
+            background: var(--primary);
+            color: white;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .exercise-difficulty {
+            font-size: 0.75em;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+        .diff-easy { background: #e8f5e9; color: #2e7d32; }
+        .diff-medium { background: #fff3e0; color: #e65100; }
+        .diff-hard { background: #fce4ec; color: #c62828; }
+        .exercise-content {
+            display: none;
+            padding: 0 16px 16px;
+        }
+        .exercise-content.open { display: block; }
+        .hint-btn, .solution-btn {
+            padding: 6px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+            transition: all 0.2s;
+            background: white;
+        }
+        .hint-btn:hover { background: #e3f2fd; border-color: #64b5f6; }
+        .solution-btn:hover { background: #e8f5e9; border-color: #81c784; }
+        .hint-content, .solution-content {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .hint-content { background: #e3f2fd; border: 1px solid #90caf9; }
+        .solution-content { background: #e8f5e9; border: 1px solid #a5d6a7; }
+        .hint-content.open, .solution-content.open { display: block; }
+        /* Progress */
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+            transition: width 0.5s;
+        }
+        /* Formelsammlung */
+        .formula-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 15px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .formula-table th {
+            background: var(--primary);
+            color: white;
+            padding: 10px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .formula-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        .formula-table tr:nth-child(even) td { background: var(--bg); }
+        .formula-table tr:hover td { background: var(--primary-light); }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8em; }
+            .nav-btn { padding: 6px 12px; font-size: 0.8em; }
+            .section-header h2 { font-size: 1.1em; }
+            .subsection { padding: 15px; }
+        }
+        /* Print */
+        @media print {
+            .nav-container { display: none; }
+            .section-body { display: block !important; }
+            .exercise-content { display: block !important; }
+            .hint-content, .solution-content { display: block !important; }
+            .section { break-inside: avoid; }
+        }
+        ul, ol { padding-left: 20px; margin: 8px 0; }
+        li { margin: 4px 0; }
+        p { margin: 8px 0; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; margin: 2px; }
+        .tag-sek { background: #e8f5e9; color: #2e7d32; }
+        .tag-gym { background: #e3f2fd; color: #1565c0; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>📚 Mathematik Komplett</h1>
+    <p>Sekundarstufe A &amp; Gymnasium – Kanton Zürich</p>
+    <div class="badge">🇨🇭 Lehrplan 21 · Formelsammlung · Erklärungen · Übungsaufgaben</div>
+</div>
+
+<div class="nav-container">
+    <div class="nav-inner">
+        <a class="nav-btn" href="#arithmetik">1. Arithmetik</a>
+        <a class="nav-btn" href="#algebra">2. Algebra</a>
+        <a class="nav-btn" href="#geometrie">3. Geometrie</a>
+        <a class="nav-btn" href="#funktionen">4. Funktionen</a>
+        <a class="nav-btn" href="#trigonometrie">5. Trigonometrie</a>
+        <a class="nav-btn" href="#statistik">6. Statistik</a>
+        <a class="nav-btn" href="#analysis">7. Analysis</a>
+        <a class="nav-btn" href="#vektoren">8. Vektoren</a>
+        <a class="nav-btn" href="#formelsammlung">📐 Formelsammlung</a>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!-- KAPITEL 1: ARITHMETIK & ZAHLENTHEORIE -->
+<!-- ============================================================ -->
+<div class="section" id="arithmetik">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#e8f5e9;color:#2e7d32;">🔢</div>
+        <h2>1. Arithmetik &amp; Zahlentheorie</h2>
+        <span class="tag tag-sek">Sek A</span>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>1.1 Grundrechenarten &amp; Rechenregeln</h3>
+            <div class="definition">
+                Die vier Grundrechenarten sind <strong>Addition (+)</strong>, <strong>Subtraktion (−)</strong>, <strong>Multiplikation (·)</strong> und <strong>Division (:)</strong>. Es gelten die Regeln: <em>Punkt vor Strich</em> und <em>Klammern zuerst</em>.
+            </div>
+            <div class="formula-box">
+                <strong>Kommutativgesetz:</strong> $a + b = b + a$ und $a \cdot b = b \cdot a$<br>
+                <strong>Assoziativgesetz:</strong> $(a + b) + c = a + (b + c)$ und $(a \cdot b) \cdot c = a \cdot (b \cdot c)$<br>
+                <strong>Distributivgesetz:</strong> $a \cdot (b + c) = a \cdot b + a \cdot c$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>1.2 Bruchrechnung</h3>
+            <p>Brüche bestehen aus <strong>Zähler</strong> (oben) und <strong>Nenner</strong> (unten): $\frac{\text{Zähler}}{\text{Nenner}}$</p>
+            <div class="formula-box important">
+                <strong>Erweitern:</strong> $\frac{a}{b} = \frac{a \cdot c}{b \cdot c}$ &emsp;
+                <strong>Kürzen:</strong> $\frac{a \cdot c}{b \cdot c} = \frac{a}{b}$<br><br>
+                <strong>Addition/Subtraktion:</strong> $\frac{a}{b} \pm \frac{c}{d} = \frac{a \cdot d \pm b \cdot c}{b \cdot d}$<br><br>
+                <strong>Multiplikation:</strong> $\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}$<br><br>
+                <strong>Division:</strong> $\frac{a}{b} : \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} = \frac{a \cdot d}{b \cdot c}$
+            </div>
+            <div class="example">
+                $\frac{2}{3} + \frac{3}{4} = \frac{2 \cdot 4 + 3 \cdot 3}{3 \cdot 4} = \frac{8 + 9}{12} = \frac{17}{12}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>1.3 Dezimalzahlen &amp; Prozentrechnung</h3>
+            <div class="formula-box">
+                <strong>Prozentwert:</strong> $W = G \cdot \frac{p}{100}$<br>
+                <strong>Grundwert:</strong> $G = \frac{W \cdot 100}{p}$<br>
+                <strong>Prozentsatz:</strong> $p = \frac{W}{G} \cdot 100$<br><br>
+                <strong>Zinsrechnung:</strong> $Z = K \cdot \frac{p}{100} \cdot \frac{t}{360}$ (einfache Zinsen)<br>
+                <strong>Zinseszins:</strong> $K_n = K_0 \cdot \left(1 + \frac{p}{100}\right)^n$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>1.4 Potenzen &amp; Wurzeln</h3>
+            <div class="formula-box important">
+                <strong>Potenzgesetze:</strong><br>
+                $a^m \cdot a^n = a^{m+n}$ &emsp; $\frac{a^m}{a^n} = a^{m-n}$ &emsp; $(a^m)^n = a^{m \cdot n}$<br>
+                $(a \cdot b)^n = a^n \cdot b^n$ &emsp; $\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$<br>
+                $a^0 = 1$ &emsp; $a^{-n} = \frac{1}{a^n}$<br><br>
+                <strong>Wurzeln:</strong><br>
+                $\sqrt[n]{a} = a^{\frac{1}{n}}$ &emsp; $\sqrt{a} \cdot \sqrt{b} = \sqrt{a \cdot b}$ &emsp; $\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}$<br>
+                $\sqrt[n]{a^m} = a^{\frac{m}{n}}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>1.5 Logarithmen</h3>
+            <div class="definition">
+                Der Logarithmus ist die Umkehrung des Potenzierens: $\log_b(y) = x \Leftrightarrow b^x = y$
+            </div>
+            <div class="formula-box">
+                $\log_b(u \cdot v) = \log_b(u) + \log_b(v)$<br>
+                $\log_b\left(\frac{u}{v}\right) = \log_b(u) - \log_b(v)$<br>
+                $\log_b(u^r) = r \cdot \log_b(u)$<br>
+                <strong>Basiswechsel:</strong> $\log_b(x) = \frac{\ln(x)}{\ln(b)}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>1.6 Teilbarkeit, ggT &amp; kgV</h3>
+            <div class="formula-box">
+                <strong>ggT</strong> (grösster gemeinsamer Teiler): Euklidischer Algorithmus<br>
+                $a = q \cdot b + r$ → wiederhole mit $b$ und $r$ bis $r = 0$<br><br>
+                <strong>kgV</strong> (kleinstes gemeinsames Vielfaches): $\text{kgV}(a,b) = \frac{|a \cdot b|}{\text{ggT}(a,b)}$
+            </div>
+            <div class="example">
+                ggT(48, 18): $48 = 2 \cdot 18 + 12$ → $18 = 1 \cdot 12 + 6$ → $12 = 2 \cdot 6 + 0$ → <strong>ggT = 6</strong><br>
+                kgV(48, 18) = $\frac{48 \cdot 18}{6} = 144$
+            </div>
+        </div>
+
+        <!-- ÜBUNGEN ARITHMETIK -->
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Arithmetik</div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>Berechne: $\frac{3}{5} + \frac{7}{10} - \frac{1}{2}$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Bringe alle Brüche auf den gleichen Nenner (Hauptnenner = 10).</div><div class="solution-content">$\frac{3}{5} + \frac{7}{10} - \frac{1}{2} = \frac{6}{10} + \frac{7}{10} - \frac{5}{10} = \frac{8}{10} = \frac{4}{5}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Berechne: $\frac{2}{3} \cdot \frac{9}{14}$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Multipliziere Zähler mit Zähler, Nenner mit Nenner. Kürze vorher!</div><div class="solution-content">$\frac{2}{3} \cdot \frac{9}{14} = \frac{2 \cdot 9}{3 \cdot 14} = \frac{18}{42} = \frac{3}{7}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Ein Laptop kostet CHF 1'200. Er wird um 15% reduziert. Wie viel kostet er jetzt?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Neuer Preis = Alter Preis · (1 − p/100)</div><div class="solution-content">$1200 \cdot (1 - 0.15) = 1200 \cdot 0.85 = \text{CHF } 1'020$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>CHF 5'000 werden zu 2.5% Zins angelegt. Wie viel Kapital hat man nach 3 Jahren (mit Zinseszins)?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Formel: $K_n = K_0 \cdot (1 + p/100)^n$</div><div class="solution-content">$K_3 = 5000 \cdot 1.025^3 = 5000 \cdot 1.07689... \approx \text{CHF } 5'384.45$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>Vereinfache: $\frac{a^5 \cdot a^{-2}}{a^3}$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Addiere die Exponenten bei Multiplikation, subtrahiere bei Division.</div><div class="solution-content">$\frac{a^5 \cdot a^{-2}}{a^3} = \frac{a^{5+(-2)}}{a^3} = \frac{a^3}{a^3} = a^0 = 1$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Vereinfache: $\sqrt{72}$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Zerlege 72 in Faktoren, bei denen ein Quadrat dabei ist: $72 = 36 \cdot 2$</div><div class="solution-content">$\sqrt{72} = \sqrt{36 \cdot 2} = \sqrt{36} \cdot \sqrt{2} = 6\sqrt{2}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Berechne $\log_2(32)$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Welche Potenz von 2 ergibt 32?</div><div class="solution-content">$\log_2(32) = \log_2(2^5) = 5$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>Vereinfache: $\log(a^3) + \log(b) - \log(a \cdot b^2)$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Nutze die Logarithmengesetze: $\log(u \cdot v) = \log u + \log v$ und $\log(u^r) = r\log u$</div><div class="solution-content">$= 3\log a + \log b - (\log a + 2\log b) = 3\log a + \log b - \log a - 2\log b = 2\log a - \log b = \log\frac{a^2}{b}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>Bestimme den ggT und das kgV von 84 und 36.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Nutze den Euklidischen Algorithmus oder die Primfaktorzerlegung.</div><div class="solution-content">$84 = 2^2 \cdot 3 \cdot 7$ und $36 = 2^2 \cdot 3^2$<br>ggT = $2^2 \cdot 3 = 12$<br>kgV = $2^2 \cdot 3^2 \cdot 7 = 252$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>Berechne: $\left(\frac{2}{3}\right)^{-2} \cdot \sqrt[3]{27}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$a^{-n} = \frac{1}{a^n}$ und somit $\left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n$</div><div class="solution-content">$\left(\frac{2}{3}\right)^{-2} \cdot \sqrt[3]{27} = \left(\frac{3}{2}\right)^2 \cdot 3 = \frac{9}{4} \cdot 3 = \frac{27}{4} = 6.75$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>Welche der folgenden Zahlen sind Primzahlen: 51, 67, 87, 97, 111?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Prüfe Teilbarkeit durch 2, 3, 5, 7 (alle Primzahlen ≤ √111 ≈ 10.5).</div><div class="solution-content">$51 = 3 \cdot 17$ ✗, $67$ ✓ (prim), $87 = 3 \cdot 29$ ✗, $97$ ✓ (prim), $111 = 3 \cdot 37$ ✗.<br><strong>Antwort: 67 und 97 sind Primzahlen.</strong></div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>Wandle $0.\overline{36}$ in einen Bruch um.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Setze $x = 0.363636...$, dann $100x = 36.363636...$, und subtrahiere.</div><div class="solution-content">$x = 0.\overline{36}$, $100x = 36.\overline{36}$<br>$100x - x = 36$ → $99x = 36$ → $x = \frac{36}{99} = \frac{4}{11}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Vereinfache: $\frac{3\sqrt{5} + 2\sqrt{5}}{\sqrt{20}}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Fasse im Zähler zusammen und vereinfache $\sqrt{20} = 2\sqrt{5}$.</div><div class="solution-content">$\frac{3\sqrt{5} + 2\sqrt{5}}{\sqrt{20}} = \frac{5\sqrt{5}}{2\sqrt{5}} = \frac{5}{2}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Ein Preis steigt zuerst um 20%, dann sinkt er um 20%. Ist er gleich wie vorher?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Rechne mit einem konkreten Beispiel, z.B. CHF 100.</div><div class="solution-content">$100 \cdot 1.20 = 120$ → $120 \cdot 0.80 = 96$.<br><strong>Nein!</strong> Der Preis ist um 4% gesunken. Allgemein: $1.20 \cdot 0.80 = 0.96$.</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>Löse: $3^{x+1} = 81$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Schreibe 81 als Potenz von 3.</div><div class="solution-content">$3^{x+1} = 81 = 3^4$ → $x + 1 = 4$ → $x = 3$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Berechne: $\frac{5!}{3! \cdot 2!}$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$n! = n \cdot (n-1) \cdot ... \cdot 1$. Berechne 5!, 3!, 2! einzeln.</div><div class="solution-content">$\frac{5!}{3! \cdot 2!} = \frac{120}{6 \cdot 2} = \frac{120}{12} = 10$<br>(Das ist auch $\binom{5}{2} = 10$)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Löse: $\log_3(x) + \log_3(x-2) = 1$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Fasse mit $\log(a) + \log(b) = \log(a \cdot b)$ zusammen und löse dann die quadratische Gleichung.</div><div class="solution-content">$\log_3(x(x-2)) = 1$ → $x(x-2) = 3^1 = 3$ → $x^2 - 2x - 3 = 0$<br>$(x-3)(x+1) = 0$ → $x = 3$ oder $x = -1$<br>Da $\log$ nur für positive Argumente definiert: <strong>$x = 3$</strong></div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>Beweise: $\sqrt{2}$ ist irrational.</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Führe einen Widerspruchsbeweis: Nimm an, $\sqrt{2} = \frac{p}{q}$ (vollständig gekürzt).</div><div class="solution-content"><strong>Widerspruchsbeweis:</strong> Annahme: $\sqrt{2} = \frac{p}{q}$ mit $\text{ggT}(p,q) = 1$.<br>Dann: $2 = \frac{p^2}{q^2}$ → $p^2 = 2q^2$ → $p^2$ ist gerade → $p$ ist gerade → $p = 2k$<br>$(2k)^2 = 2q^2$ → $4k^2 = 2q^2$ → $q^2 = 2k^2$ → $q$ ist gerade.<br>Widerspruch: $p$ und $q$ sind beide gerade, aber Bruch war gekürzt. ∎</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>Bestimme alle Primzahlen zwischen 100 und 120.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Prüfe Teilbarkeit für jede ungerade Zahl durch die Primzahlen 2, 3, 5, 7 (bis $\sqrt{120} \approx 11$).</div><div class="solution-content"><strong>101</strong> ✓, 102=2·51 ✗, 103 ✓, 105=3·35 ✗, <strong>107</strong> ✓, <strong>109</strong> ✓, 111=3·37 ✗, <strong>113</strong> ✓, 115=5·23 ✗, 117=9·13 ✗, 119=7·17 ✗<br><strong>Antwort: 101, 103, 107, 109, 113</strong></div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>In einer Klasse mit 30 Schülern haben 60% eine Katze und 40% einen Hund. 20% haben beides. Wie viele haben weder Katze noch Hund?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Additionsregel: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$</div><div class="solution-content">Katze oder Hund: $60\% + 40\% - 20\% = 80\%$<br>Weder: $100\% - 80\% = 20\%$ → $30 \cdot 0.20 = \mathbf{6}$ Schüler</div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- KAPITEL 2: ALGEBRA -->
+<!-- ============================================================ -->
+<div class="section" id="algebra">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#e3f2fd;color:#1565c0;">🔤</div>
+        <h2>2. Algebra</h2>
+        <span class="tag tag-sek">Sek A</span>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>2.1 Terme &amp; Termumformungen</h3>
+            <p>Ein <strong>Term</strong> ist ein sinnvoller mathematischer Ausdruck mit Zahlen, Variablen und Rechenzeichen.</p>
+            <div class="formula-box">
+                <strong>Ausmultiplizieren:</strong> $a(b + c) = ab + ac$<br>
+                <strong>Ausklammern:</strong> $ab + ac = a(b + c)$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>2.2 Binomische Formeln</h3>
+            <div class="formula-box important">
+                <strong>1. Binomische Formel:</strong> $(a + b)^2 = a^2 + 2ab + b^2$<br>
+                <strong>2. Binomische Formel:</strong> $(a - b)^2 = a^2 - 2ab + b^2$<br>
+                <strong>3. Binomische Formel:</strong> $(a + b)(a - b) = a^2 - b^2$
+            </div>
+            <div class="tip">
+                Diese drei Formeln sind die wichtigsten Werkzeuge zum Faktorisieren und Vereinfachen. Lerne sie auswendig!
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>2.3 Lineare Gleichungen</h3>
+            <div class="definition">
+                Eine lineare Gleichung hat die Form $ax + b = 0$ mit der Lösung $x = -\frac{b}{a}$.
+            </div>
+            <div class="formula-box">
+                <strong>Lösungsstrategie:</strong><br>
+                1. Klammern auflösen<br>
+                2. Alle $x$-Terme auf eine Seite<br>
+                3. Alle Zahlen auf die andere Seite<br>
+                4. Durch den Koeffizienten von $x$ teilen
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>2.4 Quadratische Gleichungen</h3>
+            <div class="formula-box important">
+                Für $ax^2 + bx + c = 0$:<br><br>
+                <strong>Lösungsformel (Mitternachtsformel):</strong><br>
+                $$x_{1,2} = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$<br>
+                <strong>Diskriminante:</strong> $D = b^2 - 4ac$<br>
+                • $D > 0$: zwei Lösungen<br>
+                • $D = 0$: eine (doppelte) Lösung<br>
+                • $D < 0$: keine reelle Lösung<br><br>
+                <strong>Satz von Vieta</strong> (für $x^2 + px + q = 0$):<br>
+                $x_1 + x_2 = -p$ &emsp; und &emsp; $x_1 \cdot x_2 = q$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>2.5 Lineare Gleichungssysteme</h3>
+            <div class="formula-box">
+                <strong>2×2 System:</strong> $\begin{cases} a_1x + b_1y = c_1 \\ a_2x + b_2y = c_2 \end{cases}$<br><br>
+                <strong>Lösungsverfahren:</strong><br>
+                • <strong>Einsetzungsverfahren:</strong> Eine Gleichung nach einer Variable auflösen und einsetzen<br>
+                • <strong>Gleichsetzungsverfahren:</strong> Beide Gleichungen nach derselben Variable auflösen<br>
+                • <strong>Additionsverfahren:</strong> Gleichungen so multiplizieren, dass eine Variable wegfällt
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>2.6 Ungleichungen</h3>
+            <div class="formula-box">
+                <strong>Regeln:</strong><br>
+                • Addition/Subtraktion: Ungleichungszeichen bleibt<br>
+                • Multiplikation/Division mit positiver Zahl: Zeichen bleibt<br>
+                • <strong>Multiplikation/Division mit negativer Zahl: Zeichen dreht um!</strong>
+            </div>
+        </div>
+
+        <!-- ÜBUNGEN ALGEBRA -->
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Algebra</div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>Faktorisiere: $x^2 - 9$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">3. Binomische Formel: $a^2 - b^2 = (a+b)(a-b)$</div><div class="solution-content">$x^2 - 9 = x^2 - 3^2 = (x+3)(x-3)$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Entwickle: $(3x - 2)^2$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">2. Binomische Formel mit $a = 3x$ und $b = 2$.</div><div class="solution-content">$(3x - 2)^2 = (3x)^2 - 2 \cdot 3x \cdot 2 + 2^2 = 9x^2 - 12x + 4$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Löse: $5(x - 3) = 2x + 6$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Klammer auflösen, $x$-Terme zusammen, Zahlen zusammen.</div><div class="solution-content">$5x - 15 = 2x + 6$ → $3x = 21$ → $x = 7$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>Löse: $x^2 - 5x + 6 = 0$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Versuche zu faktorisieren: Welche Zahlen haben Produkt 6 und Summe −5?</div><div class="solution-content">$x^2 - 5x + 6 = (x - 2)(x - 3) = 0$<br>$x_1 = 2, \quad x_2 = 3$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>Löse: $2x^2 + 3x - 5 = 0$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Mitternachtsformel: $a=2, b=3, c=-5$</div><div class="solution-content">$D = 9 + 40 = 49$<br>$x = \frac{-3 \pm 7}{4}$ → $x_1 = \frac{4}{4} = 1$ und $x_2 = \frac{-10}{4} = -2.5$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Löse das System: $\begin{cases} 2x + 3y = 12 \\ x - y = 1 \end{cases}$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Aus der 2. Gleichung: $x = y + 1$, einsetzen in die 1.</div><div class="solution-content">$x = y + 1$ → $2(y+1) + 3y = 12$ → $5y + 2 = 12$ → $y = 2, x = 3$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Faktorisiere: $2x^2 + 10x + 12$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Klammere zuerst 2 aus.</div><div class="solution-content">$2(x^2 + 5x + 6) = 2(x + 2)(x + 3)$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>Löse: $|2x - 5| = 3$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Betrag: Zwei Fälle – $2x - 5 = 3$ oder $2x - 5 = -3$.</div><div class="solution-content">Fall 1: $2x - 5 = 3$ → $x = 4$<br>Fall 2: $2x - 5 = -3$ → $x = 1$<br><strong>Lösungsmenge: $\{1, 4\}$</strong></div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>Löse die Ungleichung: $3 - 2x > 7$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Division durch negative Zahl → Ungleichungszeichen dreht um!</div><div class="solution-content">$3 - 2x > 7$ → $-2x > 4$ → $x < -2$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>Für welche Werte von $k$ hat $x^2 + kx + 9 = 0$ genau eine Lösung?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Genau eine Lösung ↔ Diskriminante $D = 0$.</div><div class="solution-content">$D = k^2 - 4 \cdot 1 \cdot 9 = k^2 - 36 = 0$<br>$k^2 = 36$ → $k = 6$ oder $k = -6$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>Vereinfache: $\frac{x^2 - 4}{x^2 + 4x + 4}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Faktorisiere Zähler (3. Binom) und Nenner (1. Binom).</div><div class="solution-content">$\frac{(x-2)(x+2)}{(x+2)^2} = \frac{x-2}{x+2}$ (für $x \neq -2$)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>Löse: $\frac{2}{x-1} + \frac{3}{x+1} = 1$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Hauptnenner ist $(x-1)(x+1) = x^2 - 1$.</div><div class="solution-content">$\frac{2(x+1) + 3(x-1)}{x^2-1} = 1$ → $2x+2+3x-3 = x^2-1$ → $x^2-5x = 0$<br>$x(x-5)=0$ → $x=0$ oder $x=5$ (beide gültig, da $x \neq \pm 1$)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Löse das System: $\begin{cases} 3x - 2y + z = 1 \\ x + y - z = 3 \\ 2x - y + 2z = -1 \end{cases}$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Addiere Gleichung 1 und 2, um $z$ zu eliminieren. Dann nutze Gleichung 3.</div><div class="solution-content">Gl.1 + Gl.2: $4x - y = 4$ (I)<br>2·Gl.2 + Gl.3: $4x + y = 5$ (II)<br>(I)+(II): $8x = 9$ → $x = \frac{9}{8}$<br>$y = 4x - 4 = \frac{9}{2} - 4 = \frac{1}{2}$<br>$z = x + y - 3 = \frac{9}{8} + \frac{1}{2} - 3 = -\frac{11}{8}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Entwickle $(x + 2)^3$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$</div><div class="solution-content">$(x+2)^3 = x^3 + 3 \cdot x^2 \cdot 2 + 3 \cdot x \cdot 4 + 8 = x^3 + 6x^2 + 12x + 8$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>Löse: $\sqrt{2x+3} = x - 1$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Quadriere beide Seiten. Achtung: Probe machen!</div><div class="solution-content">$2x + 3 = (x-1)^2 = x^2 - 2x + 1$ → $x^2 - 4x - 2 = 0$<br>$x = \frac{4 \pm \sqrt{16+8}}{2} = 2 \pm \sqrt{6}$<br>Probe: $x = 2 + \sqrt{6} \approx 4.45$ ✓ , $x = 2 - \sqrt{6} \approx -0.45$ ✗ (rechte Seite negativ)<br><strong>Lösung: $x = 2 + \sqrt{6}$</strong></div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Löse die Ungleichung: $x^2 - 4x - 5 \leq 0$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Faktorisiere und bestimme die Nullstellen. Zeichne eine Vorzeichentabelle.</div><div class="solution-content">$(x-5)(x+1) \leq 0$. Nullstellen: $x = -1$ und $x = 5$.<br>Zwischen den Nullstellen ist die Parabel negativ: $-1 \leq x \leq 5$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Bestimme $x$: $2^{2x} - 5 \cdot 2^x + 4 = 0$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Substitution: Setze $u = 2^x$, dann ist $2^{2x} = u^2$.</div><div class="solution-content">$u^2 - 5u + 4 = 0$ → $(u-1)(u-4)=0$ → $u=1$ oder $u=4$<br>$2^x = 1$ → $x = 0$ und $2^x = 4$ → $x = 2$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>Faktorisiere vollständig: $x^4 - 16$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$x^4 = (x^2)^2$ und $16 = 4^2$. Wende die 3. Binomische Formel an – dann nochmals!</div><div class="solution-content">$x^4 - 16 = (x^2-4)(x^2+4) = (x-2)(x+2)(x^2+4)$<br>($x^2+4$ lässt sich über $\mathbb{R}$ nicht weiter zerlegen)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>Die Summe zweier Zahlen ist 20, ihr Produkt ist 96. Welche Zahlen sind es?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Vieta: Summe und Produkt → $x^2 - 20x + 96 = 0$</div><div class="solution-content">$x^2 - 20x + 96 = 0$ → $x = \frac{20 \pm \sqrt{400-384}}{2} = \frac{20 \pm 4}{2}$<br><strong>$x_1 = 12, x_2 = 8$</strong></div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>Für welche Werte von $m$ hat $mx^2 + 2x - 1 = 0$ reelle Lösungen?</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$D \geq 0$ für reelle Lösungen. Beachte: Falls $m = 0$, ist es linear!</div><div class="solution-content">Falls $m = 0$: $2x - 1 = 0$ → $x = \frac{1}{2}$ ✓<br>Falls $m \neq 0$: $D = 4 + 4m \geq 0$ → $m \geq -1$<br><strong>Antwort: $m \geq -1$</strong> (alle Werte ab −1)</div></div></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- ============================================================ -->
+<!-- KAPITEL 3: GEOMETRIE -->
+<!-- ============================================================ -->
+<div class="section" id="geometrie">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#fff3e0;color:#e65100;">📐</div>
+        <h2>3. Geometrie</h2>
+        <span class="tag tag-sek">Sek A</span>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>3.1 Winkel</h3>
+            <div class="formula-box">
+                <strong>Winkelarten:</strong><br>
+                • Spitzer Winkel: $0° < \alpha < 90°$<br>
+                • Rechter Winkel: $\alpha = 90°$<br>
+                • Stumpfer Winkel: $90° < \alpha < 180°$<br>
+                • Gestreckter Winkel: $\alpha = 180°$<br>
+                • Vollwinkel: $\alpha = 360°$<br><br>
+                <strong>Nebenwinkel:</strong> $\alpha + \beta = 180°$<br>
+                <strong>Scheitelwinkel:</strong> sind gleich gross<br>
+                <strong>Stufenwinkel</strong> (an Parallelen): gleich gross<br>
+                <strong>Wechselwinkel</strong> (an Parallelen): gleich gross
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>3.2 Dreiecke</h3>
+            <div class="formula-box important">
+                <strong>Winkelsumme:</strong> $\alpha + \beta + \gamma = 180°$<br><br>
+                <strong>Fläche:</strong> $A = \frac{1}{2} \cdot g \cdot h$ (Grundseite × Höhe)<br>
+                $A = \frac{1}{2} \cdot a \cdot b \cdot \sin(\gamma)$ (mit eingeschlossenem Winkel)<br><br>
+                <strong>Satz des Pythagoras</strong> (rechtwinkliges Dreieck):<br>
+                $$a^2 + b^2 = c^2$$
+                wobei $c$ die Hypotenuse (längste Seite, gegenüber dem rechten Winkel)<br><br>
+                <strong>Höhensatz:</strong> $h^2 = p \cdot q$<br>
+                <strong>Kathetensätze:</strong> $a^2 = c \cdot p$ und $b^2 = c \cdot q$<br>
+                (wobei $p, q$ die Hypotenusenabschnitte sind)
+            </div>
+            <div class="formula-box">
+                <strong>Kongruenzsätze</strong> (wann Dreiecke deckungsgleich sind):<br>
+                SSS, SWS, WSW, SSW
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>3.3 Vierecke</h3>
+            <div class="formula-box">
+                <strong>Rechteck:</strong> $A = a \cdot b$, $U = 2(a + b)$, Diagonale: $d = \sqrt{a^2 + b^2}$<br>
+                <strong>Quadrat:</strong> $A = a^2$, $U = 4a$, Diagonale: $d = a\sqrt{2}$<br>
+                <strong>Parallelogramm:</strong> $A = g \cdot h$<br>
+                <strong>Trapez:</strong> $A = \frac{(a + c)}{2} \cdot h$ (parallele Seiten $a$ und $c$)<br>
+                <strong>Raute (Rhombus):</strong> $A = \frac{d_1 \cdot d_2}{2}$ (Diagonalen)
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>3.4 Kreis</h3>
+            <div class="formula-box important">
+                <strong>Umfang:</strong> $U = 2\pi r = \pi d$<br>
+                <strong>Fläche:</strong> $A = \pi r^2$<br><br>
+                <strong>Kreisbogen:</strong> $b = \frac{\alpha}{360°} \cdot 2\pi r$<br>
+                <strong>Kreissektor (Fläche):</strong> $A = \frac{\alpha}{360°} \cdot \pi r^2$<br><br>
+                <strong>Kreisgleichung:</strong> $(x - m)^2 + (y - n)^2 = r^2$<br>
+                (Mittelpunkt $M(m|n)$, Radius $r$)
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>3.5 Strahlensätze &amp; Ähnlichkeit</h3>
+            <div class="formula-box">
+                <strong>1. Strahlensatz:</strong> $\frac{\overline{ZA}}{\overline{ZB}} = \frac{\overline{ZA'}}{\overline{ZB'}}$<br><br>
+                <strong>2. Strahlensatz:</strong> $\frac{\overline{AB}}{\overline{A'B'}} = \frac{\overline{ZA}}{\overline{ZA'}}$<br><br>
+                <strong>Ähnliche Figuren:</strong> Alle Winkel gleich, Seiten im gleichen Verhältnis $k$:<br>
+                Längenverhältnis: $k$, Flächenverhältnis: $k^2$, Volumenverhältnis: $k^3$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>3.6 Körper (Stereometrie)</h3>
+            <div class="formula-box important">
+                <strong>Prisma/Zylinder:</strong> $V = G \cdot h$, $O = 2G + M$<br>
+                <strong>Zylinder:</strong> $V = \pi r^2 h$, $M = 2\pi r h$, $O = 2\pi r(r + h)$<br><br>
+                <strong>Pyramide/Kegel:</strong> $V = \frac{1}{3} G \cdot h$<br>
+                <strong>Kegel:</strong> $V = \frac{1}{3}\pi r^2 h$, $M = \pi r s$ ($s$ = Mantellinie)<br><br>
+                <strong>Kugel:</strong> $V = \frac{4}{3}\pi r^3$, $O = 4\pi r^2$
+            </div>
+        </div>
+
+        <!-- ÜBUNGEN GEOMETRIE -->
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Geometrie</div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>Ein rechtwinkliges Dreieck hat die Katheten $a = 6$ cm und $b = 8$ cm. Berechne die Hypotenuse.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Pythagoras: $c^2 = a^2 + b^2$</div><div class="solution-content">$c = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10$ cm</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Berechne die Fläche eines Dreiecks mit den Seiten $a = 5$, $b = 7$ und eingeschlossenem Winkel $\gamma = 60°$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$A = \frac{1}{2}ab\sin\gamma$</div><div class="solution-content">$A = \frac{1}{2} \cdot 5 \cdot 7 \cdot \sin(60°) = \frac{35}{2} \cdot \frac{\sqrt{3}}{2} = \frac{35\sqrt{3}}{4} \approx 15.16$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Ein Kreis hat den Umfang 31.4 cm. Berechne Radius und Fläche.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$U = 2\pi r$ → $r = \frac{U}{2\pi}$</div><div class="solution-content">$r = \frac{31.4}{2\pi} = 5$ cm<br>$A = \pi \cdot 5^2 = 25\pi \approx 78.54$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>Berechne den Mantel und das Volumen eines Zylinders mit $r = 4$ cm und $h = 10$ cm.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$V = \pi r^2 h$ und $M = 2\pi r h$</div><div class="solution-content">$V = \pi \cdot 16 \cdot 10 = 160\pi \approx 502.65$ cm³<br>$M = 2\pi \cdot 4 \cdot 10 = 80\pi \approx 251.33$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>Ein Trapez hat die parallelen Seiten $a = 12$ cm, $c = 8$ cm und die Höhe $h = 5$ cm. Berechne die Fläche.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$A = \frac{(a+c)}{2} \cdot h$</div><div class="solution-content">$A = \frac{12 + 8}{2} \cdot 5 = 10 \cdot 5 = 50$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Eine Leiter (5 m) lehnt an einer Wand und steht 3 m von der Wand entfernt. Wie hoch reicht sie?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Rechtwinkliges Dreieck: $h^2 + 3^2 = 5^2$</div><div class="solution-content">$h = \sqrt{5^2 - 3^2} = \sqrt{25 - 9} = \sqrt{16} = 4$ m</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Berechne das Volumen und die Oberfläche einer Kugel mit $r = 6$ cm.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$V = \frac{4}{3}\pi r^3$ und $O = 4\pi r^2$</div><div class="solution-content">$V = \frac{4}{3}\pi \cdot 216 = 288\pi \approx 904.78$ cm³<br>$O = 4\pi \cdot 36 = 144\pi \approx 452.39$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>Zwei ähnliche Dreiecke haben Seitenverhältnis $k = 3$. Das kleine Dreieck hat die Fläche 8 cm². Wie gross ist die Fläche des grossen?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Flächen verhalten sich wie $k^2$.</div><div class="solution-content">$A_{gross} = A_{klein} \cdot k^2 = 8 \cdot 9 = 72$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>Berechne die Mantelfläche und das Volumen eines Kegels mit $r = 5$ cm und $h = 12$ cm.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Zuerst Mantellinie berechnen: $s = \sqrt{r^2 + h^2}$</div><div class="solution-content">$s = \sqrt{25 + 144} = \sqrt{169} = 13$ cm<br>$M = \pi \cdot 5 \cdot 13 = 65\pi \approx 204.20$ cm²<br>$V = \frac{1}{3}\pi \cdot 25 \cdot 12 = 100\pi \approx 314.16$ cm³</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>In einem Kreissektor beträgt der Mittelpunktswinkel 120° und der Radius 9 cm. Berechne Bogenlänge und Sektorfläche.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Anteil am Vollkreis: $\frac{120°}{360°} = \frac{1}{3}$</div><div class="solution-content">$b = \frac{120}{360} \cdot 2\pi \cdot 9 = 6\pi \approx 18.85$ cm<br>$A = \frac{120}{360} \cdot \pi \cdot 81 = 27\pi \approx 84.82$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>Bestimme den Mittelpunkt und Radius: $x^2 + y^2 - 6x + 4y - 12 = 0$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Quadratische Ergänzung: $(x^2 - 6x + 9) + (y^2 + 4y + 4) = ...$</div><div class="solution-content">$(x-3)^2 + (y+2)^2 = 12 + 9 + 4 = 25$<br>Mittelpunkt: $M(3|-2)$, Radius: $r = 5$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>Ein rechtwinkliges Dreieck hat die Hypotenuse $c = 13$ und eine Kathete $a = 5$. Berechne Höhe $h_c$ und Hypotenusenabschnitte.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Zuerst $b$ mit Pythagoras, dann Kathetensatz: $p = \frac{a^2}{c}$</div><div class="solution-content">$b = \sqrt{169 - 25} = 12$<br>$p = \frac{25}{13} \approx 1.92$, $q = \frac{144}{13} \approx 11.08$<br>$h_c = \sqrt{p \cdot q} = \sqrt{\frac{25 \cdot 144}{169}} = \frac{60}{13} \approx 4.62$ cm</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Ein Stab (2 m) wirft einen Schatten von 3 m. Gleichzeitig wirft ein Turm einen Schatten von 24 m. Wie hoch ist der Turm?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Strahlensatz: $\frac{2}{3} = \frac{h}{24}$</div><div class="solution-content">$\frac{2}{3} = \frac{h}{24}$ → $h = \frac{2 \cdot 24}{3} = 16$ m</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Berechne die Diagonale eines Quaders mit $a = 3$, $b = 4$, $c = 12$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Raumdiagonale: $d = \sqrt{a^2 + b^2 + c^2}$</div><div class="solution-content">$d = \sqrt{9 + 16 + 144} = \sqrt{169} = 13$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>Ein gleichseitiges Dreieck hat die Seitenlänge $a = 10$ cm. Berechne Höhe und Fläche.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Höhe: $h = \frac{a\sqrt{3}}{2}$</div><div class="solution-content">$h = \frac{10\sqrt{3}}{2} = 5\sqrt{3} \approx 8.66$ cm<br>$A = \frac{10 \cdot 5\sqrt{3}}{2} = 25\sqrt{3} \approx 43.30$ cm²</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Wie ändert sich das Volumen einer Kugel, wenn der Radius verdoppelt wird?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Vergleiche $V_1 = \frac{4}{3}\pi r^3$ mit $V_2 = \frac{4}{3}\pi (2r)^3$.</div><div class="solution-content">$V_2 = \frac{4}{3}\pi (2r)^3 = \frac{4}{3}\pi \cdot 8r^3 = 8 \cdot V_1$<br><strong>Das Volumen wird 8-mal so gross!</strong> (Faktor = $k^3 = 2^3 = 8$)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Ein Schwimmbecken hat die Form eines Quaders (25m × 12m × 2m). Wie viele Liter Wasser fasst es?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$V = l \cdot b \cdot h$ in m³. 1 m³ = 1000 Liter.</div><div class="solution-content">$V = 25 \cdot 12 \cdot 2 = 600$ m³ $= 600'000$ Liter</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>In einem rechtwinkligen Dreieck ist $a = 7$ und $c = 25$. Ist das Dreieck rechtwinklig?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Prüfe: Gibt es ein ganzzahliges $b$, sodass $a^2 + b^2 = c^2$?</div><div class="solution-content">$b^2 = 625 - 49 = 576$ → $b = 24$ ✓<br>Ja, $7^2 + 24^2 = 49 + 576 = 625 = 25^2$ ✓ (Pythagoreisches Tripel!)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>Berechne den Inkreisradius eines Dreiecks mit $a = 13, b = 14, c = 15$.</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Heron: $s = \frac{a+b+c}{2}$, $A = \sqrt{s(s-a)(s-b)(s-c)}$, $\rho = \frac{A}{s}$</div><div class="solution-content">$s = \frac{13+14+15}{2} = 21$<br>$A = \sqrt{21 \cdot 8 \cdot 7 \cdot 6} = \sqrt{7056} = 84$<br>$\rho = \frac{84}{21} = 4$ cm</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>Bestimme die Punkte, in denen die Gerade $y = 2x - 1$ den Kreis $x^2 + y^2 = 25$ schneidet.</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Setze $y = 2x - 1$ in die Kreisgleichung ein.</div><div class="solution-content">$x^2 + (2x-1)^2 = 25$ → $x^2 + 4x^2 - 4x + 1 = 25$ → $5x^2 - 4x - 24 = 0$<br>$x = \frac{4 \pm \sqrt{16 + 480}}{10} = \frac{4 \pm \sqrt{496}}{10}$<br>$x_1 \approx 2.63, y_1 \approx 4.25$ und $x_2 \approx -1.83, y_2 \approx -4.65$</div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- KAPITEL 4: FUNKTIONEN -->
+<!-- ============================================================ -->
+<div class="section" id="funktionen">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#e8eaf6;color:#283593;">📈</div>
+        <h2>4. Funktionen</h2>
+        <span class="tag tag-sek">Sek A</span>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>4.1 Grundbegriffe</h3>
+            <div class="definition">
+                Eine <strong>Funktion</strong> $f: \mathbb{R} \to \mathbb{R}$ ordnet jedem $x$-Wert genau einen $y$-Wert zu: $y = f(x)$.<br>
+                <strong>Definitionsbereich $D_f$:</strong> Menge aller erlaubten $x$-Werte<br>
+                <strong>Wertebereich $W_f$:</strong> Menge aller möglichen $y$-Werte<br>
+                <strong>Nullstellen:</strong> $f(x) = 0$ &emsp; <strong>$y$-Achsenabschnitt:</strong> $f(0)$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>4.2 Lineare Funktionen</h3>
+            <div class="formula-box important">
+                $$f(x) = mx + q$$
+                • $m$ = Steigung = $\frac{\Delta y}{\Delta x} = \frac{y_2 - y_1}{x_2 - x_1}$<br>
+                • $q$ = $y$-Achsenabschnitt<br>
+                • Nullstelle: $x_0 = -\frac{q}{m}$<br><br>
+                <strong>Parallele Geraden:</strong> $m_1 = m_2$<br>
+                <strong>Senkrechte Geraden:</strong> $m_1 \cdot m_2 = -1$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>4.3 Quadratische Funktionen (Parabeln)</h3>
+            <div class="formula-box important">
+                <strong>Allgemeine Form:</strong> $f(x) = ax^2 + bx + c$<br>
+                <strong>Scheitelpunktform:</strong> $f(x) = a(x - x_S)^2 + y_S$<br><br>
+                <strong>Scheitelpunkt:</strong> $S\left(-\frac{b}{2a} \;\middle|\; c - \frac{b^2}{4a}\right)$<br><br>
+                • $a > 0$: nach oben geöffnet (Minimum)<br>
+                • $a < 0$: nach unten geöffnet (Maximum)<br>
+                • $|a| > 1$: schmaler, $|a| < 1$: breiter
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>4.4 Potenz- &amp; Polynomfunktionen</h3>
+            <div class="formula-box">
+                <strong>Potenzfunktion:</strong> $f(x) = x^n$<br>
+                • $n$ gerade: achsensymmetrisch zur $y$-Achse<br>
+                • $n$ ungerade: punktsymmetrisch zum Ursprung<br><br>
+                <strong>Polynom $n$-ten Grades:</strong> $f(x) = a_nx^n + a_{n-1}x^{n-1} + ... + a_1x + a_0$<br>
+                Hat höchstens $n$ Nullstellen und $n-1$ Extremstellen.
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>4.5 Exponentialfunktionen &amp; Logarithmus</h3>
+            <div class="formula-box important">
+                <strong>Exponentialfunktion:</strong> $f(x) = c \cdot a^x$ (oder $f(x) = c \cdot e^{kx}$)<br>
+                • $a > 1$ (bzw. $k > 0$): Wachstum<br>
+                • $0 < a < 1$ (bzw. $k < 0$): Zerfall<br>
+                • Verdopplungszeit: $T_2 = \frac{\ln 2}{k}$<br>
+                • Halbwertszeit: $T_{1/2} = \frac{\ln 2}{|k|}$<br><br>
+                <strong>Logarithmusfunktion:</strong> $f(x) = \log_a(x)$ (Umkehrfunktion von $a^x$)
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>4.6 Transformationen</h3>
+            <div class="formula-box">
+                Ausgehend von $y = f(x)$:<br>
+                • $y = f(x) + d$: Verschiebung um $d$ nach oben<br>
+                • $y = f(x - c)$: Verschiebung um $c$ nach rechts<br>
+                • $y = a \cdot f(x)$: Streckung in $y$-Richtung (Faktor $a$)<br>
+                • $y = f(b \cdot x)$: Stauchung in $x$-Richtung (Faktor $\frac{1}{b}$)<br>
+                • $y = -f(x)$: Spiegelung an $x$-Achse<br>
+                • $y = f(-x)$: Spiegelung an $y$-Achse
+            </div>
+        </div>
+
+        <!-- ÜBUNGEN FUNKTIONEN -->
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Funktionen</div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>Bestimme die Gleichung der Geraden durch $P(1|3)$ und $Q(4|9)$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$m = \frac{y_2 - y_1}{x_2 - x_1}$, dann $q = y_1 - m \cdot x_1$</div><div class="solution-content">$m = \frac{9-3}{4-1} = 2$, $q = 3 - 2 \cdot 1 = 1$<br>$f(x) = 2x + 1$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Bestimme den Scheitelpunkt von $f(x) = 2x^2 - 8x + 5$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$x_S = -\frac{b}{2a}$ und $y_S = f(x_S)$</div><div class="solution-content">$x_S = \frac{8}{4} = 2$, $y_S = 2(4) - 16 + 5 = -3$<br>Scheitelpunkt: $S(2|-3)$, Scheitelpunktform: $f(x) = 2(x-2)^2 - 3$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Eine Bakterienkultur verdoppelt sich alle 3 Stunden. Zu Beginn sind 500 Bakterien vorhanden. Wie viele nach 12 Stunden?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$N(t) = N_0 \cdot 2^{t/T_2}$ mit $T_2 = 3$</div><div class="solution-content">$N(12) = 500 \cdot 2^{12/3} = 500 \cdot 2^4 = 500 \cdot 16 = 8000$ Bakterien</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>Welche Gerade steht senkrecht auf $y = \frac{2}{3}x + 1$ und geht durch $P(4|1)$?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Senkrechte: $m_2 = -\frac{1}{m_1}$</div><div class="solution-content">$m_2 = -\frac{3}{2}$, $q = 1 - (-\frac{3}{2}) \cdot 4 = 1 + 6 = 7$<br>$y = -\frac{3}{2}x + 7$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>Bestimme die Nullstellen von $f(x) = x^2 - 2x - 8$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Faktorisiere oder nutze die Lösungsformel.</div><div class="solution-content">$x^2 - 2x - 8 = (x-4)(x+2) = 0$ → $x_1 = 4, x_2 = -2$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Bestimme die Funktionsgleichung der Parabel mit Scheitelpunkt $S(-1|4)$ und Punkt $P(1|0)$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$f(x) = a(x+1)^2 + 4$, setze $P$ ein, um $a$ zu finden.</div><div class="solution-content">$0 = a(1+1)^2 + 4 = 4a + 4$ → $a = -1$<br>$f(x) = -(x+1)^2 + 4 = -x^2 - 2x + 3$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Die Halbwertszeit von Cäsium-137 ist 30 Jahre. Wie viel Prozent sind nach 90 Jahren noch vorhanden?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$N(t) = N_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}}$</div><div class="solution-content">$\frac{N(90)}{N_0} = \left(\frac{1}{2}\right)^{90/30} = \left(\frac{1}{2}\right)^3 = \frac{1}{8} = 12.5\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>Wie wurde $f(x) = x^2$ zu $g(x) = -(x-3)^2 + 2$ transformiert?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Vergleiche mit $a(x - c)^2 + d$.</div><div class="solution-content">1. Spiegelung an der $x$-Achse ($a = -1$)<br>2. Verschiebung um 3 nach rechts ($c = 3$)<br>3. Verschiebung um 2 nach oben ($d = 2$)<br>Scheitelpunkt: $S(3|2)$, nach unten geöffnet</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>Löse: $2^x = 0.125$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$0.125 = \frac{1}{8}$</div><div class="solution-content">$2^x = \frac{1}{8} = 2^{-3}$ → $x = -3$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>Löse: $5 \cdot e^{0.3t} = 40$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Isoliere $e^{0.3t}$, dann Logarithmus nehmen.</div><div class="solution-content">$e^{0.3t} = 8$ → $0.3t = \ln 8$ → $t = \frac{\ln 8}{0.3} \approx \frac{2.079}{0.3} \approx 6.93$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>Wo schneiden sich $f(x) = x^2$ und $g(x) = 2x + 3$?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Gleichsetzen: $x^2 = 2x + 3$</div><div class="solution-content">$x^2 - 2x - 3 = 0$ → $(x-3)(x+1) = 0$<br>$S_1(3|9)$ und $S_2(-1|1)$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>Bestimme den Definitionsbereich von $f(x) = \frac{1}{\sqrt{x-2}}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Unter der Wurzel muss positiv sein (nicht null, da Nenner).</div><div class="solution-content">$x - 2 > 0$ → $x > 2$<br>$D_f = (2; \infty)$ bzw. $D_f = \{x \in \mathbb{R} \mid x > 2\}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Bestimme die Umkehrfunktion von $f(x) = 3x - 7$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Setze $y = 3x - 7$, löse nach $x$ auf, tausche $x$ und $y$.</div><div class="solution-content">$y = 3x - 7$ → $x = \frac{y + 7}{3}$<br>$f^{-1}(x) = \frac{x + 7}{3}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Ein Auto verliert jährlich 15% an Wert. Anfangswert: CHF 45'000. Nach wie vielen Jahren ist es weniger als CHF 20'000 wert?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$45000 \cdot 0.85^n < 20000$ → $0.85^n < \frac{4}{9}$ → Logarithmus</div><div class="solution-content">$n > \frac{\ln(4/9)}{\ln(0.85)} = \frac{-0.8109}{-0.1625} \approx 4.99$<br>Nach <strong>5 Jahren</strong> ist der Wert unter CHF 20'000.</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>Skizziere das Verhalten von $f(x) = -2(x+1)^3 + 3$ und bestimme den Wendepunkt.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Transformationen von $x^3$: Spiegelung, Streckung, Verschiebung.</div><div class="solution-content">Wendepunkt von $x^3$ ist bei $(0|0)$, verschoben: $W(-1|3)$.<br>Spiegelung an $x$-Achse und Faktor 2: steilere, fallende Kurve.<br>Für $x → +\infty$: $f → -\infty$, für $x → -\infty$: $f → +\infty$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Bestimme $(f \circ g)(x)$ für $f(x) = x^2 + 1$ und $g(x) = 2x - 3$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$(f \circ g)(x) = f(g(x))$</div><div class="solution-content">$f(g(x)) = (2x-3)^2 + 1 = 4x^2 - 12x + 9 + 1 = 4x^2 - 12x + 10$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Zeige, dass $f(x) = x^3 - x$ punktsymmetrisch zum Ursprung ist.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Punktsymmetrie zum Ursprung ↔ $f(-x) = -f(x)$</div><div class="solution-content">$f(-x) = (-x)^3 - (-x) = -x^3 + x = -(x^3 - x) = -f(x)$ ✓</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>Löse: $\log_2(x) + \log_2(x+6) = 4$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\log_2(x(x+6)) = 4$ → $x(x+6) = 16$</div><div class="solution-content">$x^2 + 6x - 16 = 0$ → $(x+8)(x-2) = 0$<br>$x = 2$ (gültig) oder $x = -8$ (ungültig, da $\log$ negativer Zahl). → $x = 2$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>Eine Funktion hat die Nullstellen $x = -2, 1, 3$ und den $y$-Achsenabschnitt $6$. Bestimme $f(x)$.</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$f(x) = a(x+2)(x-1)(x-3)$. Nutze $f(0) = 6$ für $a$.</div><div class="solution-content">$f(0) = a(2)(-1)(-3) = 6a = 6$ → $a = 1$<br>$f(x) = (x+2)(x-1)(x-3) = x^3 - 2x^2 - 5x + 6$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>Bestimme alle Asymptoten von $f(x) = \frac{2x^2 + 3}{x - 1}$.</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Senkrechte Asymptote bei Nullstelle des Nenners. Schräge Asymptote durch Polynomdivision.</div><div class="solution-content">Senkrechte Asymptote: $x = 1$<br>Polynomdivision: $\frac{2x^2+3}{x-1} = 2x + 2 + \frac{5}{x-1}$<br>Schräge Asymptote: $y = 2x + 2$</div></div></div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- ============================================================ -->
+<!-- KAPITEL 5: TRIGONOMETRIE -->
+<!-- ============================================================ -->
+<div class="section" id="trigonometrie">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#fce4ec;color:#c62828;">📏</div>
+        <h2>5. Trigonometrie</h2>
+        <span class="tag tag-sek">Sek A</span>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>5.1 Rechtwinkliges Dreieck</h3>
+            <div class="formula-box important">
+                $$\sin(\alpha) = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{a}{c}$$
+                $$\cos(\alpha) = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{b}{c}$$
+                $$\tan(\alpha) = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{a}{b} = \frac{\sin(\alpha)}{\cos(\alpha)}$$
+            </div>
+            <div class="tip">
+                Merke: <strong>SOH-CAH-TOA</strong><br>
+                <strong>S</strong>in = <strong>O</strong>pposite / <strong>H</strong>ypotenuse, 
+                <strong>C</strong>os = <strong>A</strong>djacent / <strong>H</strong>ypotenuse, 
+                <strong>T</strong>an = <strong>O</strong>pposite / <strong>A</strong>djacent
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>5.2 Wichtige Werte</h3>
+            <table class="formula-table">
+                <tr><th>Winkel</th><th>$0°$</th><th>$30°$</th><th>$45°$</th><th>$60°$</th><th>$90°$</th></tr>
+                <tr><td>Bogenmaß</td><td>$0$</td><td>$\frac{\pi}{6}$</td><td>$\frac{\pi}{4}$</td><td>$\frac{\pi}{3}$</td><td>$\frac{\pi}{2}$</td></tr>
+                <tr><td>$\sin$</td><td>$0$</td><td>$\frac{1}{2}$</td><td>$\frac{\sqrt{2}}{2}$</td><td>$\frac{\sqrt{3}}{2}$</td><td>$1$</td></tr>
+                <tr><td>$\cos$</td><td>$1$</td><td>$\frac{\sqrt{3}}{2}$</td><td>$\frac{\sqrt{2}}{2}$</td><td>$\frac{1}{2}$</td><td>$0$</td></tr>
+                <tr><td>$\tan$</td><td>$0$</td><td>$\frac{\sqrt{3}}{3}$</td><td>$1$</td><td>$\sqrt{3}$</td><td>undef.</td></tr>
+            </table>
+            <div class="formula-box">
+                <strong>Umrechnung:</strong> $\alpha_{rad} = \frac{\alpha°}{180°} \cdot \pi$ &emsp; $\alpha° = \frac{\alpha_{rad}}{\pi} \cdot 180°$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>5.3 Trigonometrischer Pythagoras &amp; Identitäten</h3>
+            <div class="formula-box important">
+                $$\sin^2(\alpha) + \cos^2(\alpha) = 1$$
+                <strong>Additionstheoreme:</strong><br>
+                $\sin(\alpha \pm \beta) = \sin\alpha\cos\beta \pm \cos\alpha\sin\beta$<br>
+                $\cos(\alpha \pm \beta) = \cos\alpha\cos\beta \mp \sin\alpha\sin\beta$<br><br>
+                <strong>Doppelwinkelformeln:</strong><br>
+                $\sin(2\alpha) = 2\sin\alpha\cos\alpha$<br>
+                $\cos(2\alpha) = \cos^2\alpha - \sin^2\alpha = 2\cos^2\alpha - 1 = 1 - 2\sin^2\alpha$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>5.4 Sinus- &amp; Kosinussatz (allgemeines Dreieck)</h3>
+            <div class="formula-box important">
+                <strong>Sinussatz:</strong>
+                $$\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2R$$
+                ($R$ = Umkreisradius)<br><br>
+                <strong>Kosinussatz:</strong>
+                $$c^2 = a^2 + b^2 - 2ab\cos(\gamma)$$
+                (Verallgemeinerung des Satzes des Pythagoras)
+            </div>
+            <div class="tip">
+                <strong>Wann welchen Satz?</strong><br>
+                • SSS → Kosinussatz (Winkel berechnen)<br>
+                • SWS → Kosinussatz (3. Seite berechnen)<br>
+                • WSW, SSW → Sinussatz
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>5.5 Trigonometrische Funktionen</h3>
+            <div class="formula-box">
+                <strong>Allgemeine Sinusfunktion:</strong>
+                $$f(x) = a \cdot \sin(b(x - c)) + d$$
+                • $|a|$ = Amplitude<br>
+                • $T = \frac{2\pi}{|b|}$ = Periode<br>
+                • $c$ = Phasenverschiebung<br>
+                • $d$ = vertikale Verschiebung
+            </div>
+        </div>
+
+        <!-- ÜBUNGEN TRIGONOMETRIE -->
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Trigonometrie</div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>In einem rechtwinkligen Dreieck: $\alpha = 35°$, $c = 10$ cm. Berechne $a$ und $b$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\sin(35°) = \frac{a}{c}$ und $\cos(35°) = \frac{b}{c}$</div><div class="solution-content">$a = 10 \cdot \sin(35°) \approx 10 \cdot 0.574 = 5.74$ cm<br>$b = 10 \cdot \cos(35°) \approx 10 \cdot 0.819 = 8.19$ cm</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Wandle $225°$ in Bogenmaß um.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\text{rad} = \frac{\text{Grad}}{180} \cdot \pi$</div><div class="solution-content">$225° = \frac{225}{180} \cdot \pi = \frac{5\pi}{4}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Berechne $\sin(75°)$ exakt.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$75° = 45° + 30°$, nutze das Additionstheorem.</div><div class="solution-content">$\sin(75°) = \sin(45°+30°) = \sin45°\cos30° + \cos45°\sin30°$<br>$= \frac{\sqrt{2}}{2} \cdot \frac{\sqrt{3}}{2} + \frac{\sqrt{2}}{2} \cdot \frac{1}{2} = \frac{\sqrt{6}+\sqrt{2}}{4}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>Ein Dreieck hat $a = 7$, $b = 9$, $\gamma = 52°$. Berechne $c$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Kosinussatz: $c^2 = a^2 + b^2 - 2ab\cos\gamma$</div><div class="solution-content">$c^2 = 49 + 81 - 2(7)(9)\cos(52°) = 130 - 126 \cdot 0.6157 \approx 130 - 77.58 = 52.42$<br>$c \approx 7.24$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>Bestimme die Winkel eines Dreiecks mit $a = 5$, $b = 6$, $c = 7$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Kosinussatz umstellen: $\cos\gamma = \frac{a^2+b^2-c^2}{2ab}$</div><div class="solution-content">$\cos\gamma = \frac{25+36-49}{60} = \frac{12}{60} = 0.2$ → $\gamma \approx 78.5°$<br>$\cos\alpha = \frac{36+49-25}{84} \approx 0.714$ → $\alpha \approx 44.4°$<br>$\beta = 180° - 78.5° - 44.4° \approx 57.1°$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Vereinfache: $\frac{\sin(x)}{\cos(x)} + \frac{\cos(x)}{\sin(x)}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Auf gemeinsamen Nenner bringen.</div><div class="solution-content">$= \frac{\sin^2x + \cos^2x}{\sin x \cos x} = \frac{1}{\sin x \cos x} = \frac{2}{\sin(2x)}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Löse: $2\sin(x) - 1 = 0$ für $0 \leq x < 2\pi$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\sin(x) = \frac{1}{2}$. In welchen Quadranten ist sin positiv?</div><div class="solution-content">$\sin(x) = \frac{1}{2}$ → $x = \frac{\pi}{6}$ (30°) und $x = \frac{5\pi}{6}$ (150°)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>Bestimme Amplitude, Periode und Verschiebung von $f(x) = 3\sin(2x - \frac{\pi}{3}) + 1$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Bringe in Standardform: $a\sin(b(x-c)) + d$</div><div class="solution-content">$f(x) = 3\sin\left(2\left(x - \frac{\pi}{6}\right)\right) + 1$<br>Amplitude: $|a| = 3$, Periode: $T = \frac{2\pi}{2} = \pi$<br>Phase: $c = \frac{\pi}{6}$ nach rechts, vert. Verschiebung: $d = 1$ nach oben</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>Beweise: $\cos(2x) = 1 - 2\sin^2(x)$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Starte mit $\cos(2x) = \cos^2x - \sin^2x$ und ersetze $\cos^2x$.</div><div class="solution-content">$\cos(2x) = \cos^2x - \sin^2x = (1 - \sin^2x) - \sin^2x = 1 - 2\sin^2x$ ∎</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>Ein Turm wird unter einem Winkel von $28°$ angepeilt. 50 m näher beträgt der Winkel $42°$. Wie hoch ist der Turm?</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Zwei Gleichungen: $h = (d+50)\tan(28°)$ und $h = d \cdot \tan(42°)$</div><div class="solution-content">$(d+50)\tan28° = d\tan42°$<br>$d\tan28° + 50\tan28° = d\tan42°$<br>$d(\tan42° - \tan28°) = 50\tan28°$<br>$d = \frac{50 \cdot 0.5317}{0.9004 - 0.5317} = \frac{26.585}{0.3687} \approx 72.1$ m<br>$h = 72.1 \cdot \tan42° \approx 72.1 \cdot 0.9004 \approx 64.9$ m</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>Löse: $\cos^2(x) - \sin^2(x) = \frac{1}{2}$ für $0 \leq x < 2\pi$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\cos^2x - \sin^2x = \cos(2x)$</div><div class="solution-content">$\cos(2x) = \frac{1}{2}$ → $2x = \frac{\pi}{3}, \frac{5\pi}{3}, \frac{7\pi}{3}, \frac{11\pi}{3}$<br>$x = \frac{\pi}{6}, \frac{5\pi}{6}, \frac{7\pi}{6}, \frac{11\pi}{6}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>Sinussatz: Dreieck mit $a = 8$, $\alpha = 40°$, $\beta = 75°$. Berechne $b$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\frac{a}{\sin\alpha} = \frac{b}{\sin\beta}$</div><div class="solution-content">$b = \frac{a \cdot \sin\beta}{\sin\alpha} = \frac{8 \cdot \sin75°}{\sin40°} = \frac{8 \cdot 0.9659}{0.6428} \approx 12.02$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Zeige: $\tan^2(x) + 1 = \frac{1}{\cos^2(x)}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Schreibe $\tan^2x = \frac{\sin^2x}{\cos^2x}$ und addiere 1.</div><div class="solution-content">$\tan^2x + 1 = \frac{\sin^2x}{\cos^2x} + 1 = \frac{\sin^2x + \cos^2x}{\cos^2x} = \frac{1}{\cos^2x}$ ∎</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Löse: $\tan(x) = \sqrt{3}$ für $0° \leq x < 360°$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\tan(60°) = \sqrt{3}$ und tan hat Periode $180°$.</div><div class="solution-content">$x = 60°$ und $x = 60° + 180° = 240°$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>Wie lang ist die Seite eines regelmässigen 12-Ecks, das in einen Kreis mit $r = 10$ einbeschrieben ist?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Mittelpunktswinkel: $\frac{360°}{12} = 30°$. Seitenlänge: $s = 2r\sin(\frac{\alpha}{2})$</div><div class="solution-content">$s = 2 \cdot 10 \cdot \sin(15°) = 20 \cdot \sin(15°)$<br>$\sin(15°) = \sin(45°-30°) = \frac{\sqrt{6}-\sqrt{2}}{4} \approx 0.2588$<br>$s \approx 5.18$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Berechne die Fläche eines Dreiecks mit $a = 10$, $b = 13$, $c = 11$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Formel von Heron: $s = \frac{a+b+c}{2}$, $A = \sqrt{s(s-a)(s-b)(s-c)}$</div><div class="solution-content">$s = \frac{10+13+11}{2} = 17$<br>$A = \sqrt{17 \cdot 7 \cdot 4 \cdot 6} = \sqrt{2856} \approx 53.44$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Löse: $2\cos^2(x) - 3\cos(x) + 1 = 0$ für $0 \leq x < 2\pi$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Substitution: $u = \cos(x)$ → quadratische Gleichung in $u$.</div><div class="solution-content">$2u^2 - 3u + 1 = 0$ → $(2u-1)(u-1) = 0$ → $u = \frac{1}{2}$ oder $u = 1$<br>$\cos x = \frac{1}{2}$: $x = \frac{\pi}{3}, \frac{5\pi}{3}$<br>$\cos x = 1$: $x = 0$<br>Lösungen: $x \in \{0, \frac{\pi}{3}, \frac{5\pi}{3}\}$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>$\sin(x) = 0.6$ und $x$ liegt im 2. Quadranten. Bestimme $\cos(x)$ und $\tan(x)$.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\sin^2x + \cos^2x = 1$. Im 2. Quadranten ist cos negativ.</div><div class="solution-content">$\cos^2x = 1 - 0.36 = 0.64$ → $\cos x = -0.8$ (2. Quadrant!)<br>$\tan x = \frac{0.6}{-0.8} = -0.75$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>Bestimme $\sin(\alpha)$ und $\cos(\alpha)$, wenn $\tan(\alpha) = \frac{3}{4}$ und $\alpha$ im 1. Quadranten liegt.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Zeichne ein rechtwinkliges Dreieck mit Gegenkathete 3 und Ankathete 4.</div><div class="solution-content">Hypotenuse: $c = \sqrt{9+16} = 5$<br>$\sin\alpha = \frac{3}{5} = 0.6$, $\cos\alpha = \frac{4}{5} = 0.8$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>Ein Schiff fährt 20 km auf Kurs 60° und dann 30 km auf Kurs 150°. Wie weit ist es vom Start entfernt?</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Der Winkel zwischen den Kursen beträgt $150° - 60° = 90°$. Verwende den Kosinussatz oder Pythagoras.</div><div class="solution-content">Winkel zwischen den Wegen: $180° - (150° - 60°) = 90°$ (Innenwinkel!)<br>Da rechter Winkel: $d = \sqrt{20^2 + 30^2} = \sqrt{400 + 900} = \sqrt{1300} \approx 36.06$ km</div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- KAPITEL 6: WAHRSCHEINLICHKEIT & STATISTIK -->
+<!-- ============================================================ -->
+<div class="section" id="statistik">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#e0f2f1;color:#00695c;">📊</div>
+        <h2>6. Wahrscheinlichkeit &amp; Statistik</h2>
+        <span class="tag tag-sek">Sek A</span>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>6.1 Beschreibende Statistik</h3>
+            <div class="formula-box important">
+                <strong>Arithmetisches Mittel:</strong> $\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i = \frac{x_1 + x_2 + ... + x_n}{n}$<br><br>
+                <strong>Median:</strong> Mittlerer Wert der geordneten Datenreihe<br>
+                • $n$ ungerade: $\tilde{x} = x_{\frac{n+1}{2}}$<br>
+                • $n$ gerade: $\tilde{x} = \frac{x_{n/2} + x_{n/2+1}}{2}$<br><br>
+                <strong>Spannweite:</strong> $R = x_{max} - x_{min}$<br><br>
+                <strong>Varianz:</strong> $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$<br><br>
+                <strong>Standardabweichung:</strong> $s = \sqrt{s^2}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>6.2 Kombinatorik</h3>
+            <div class="formula-box important">
+                <strong>Fakultät:</strong> $n! = n \cdot (n-1) \cdot ... \cdot 1$, $0! = 1$<br><br>
+                <strong>Permutation</strong> (Anordnungen): $P(n) = n!$<br>
+                <strong>Variation ohne Zurücklegen:</strong> $V(n,k) = \frac{n!}{(n-k)!}$<br>
+                <strong>Variation mit Zurücklegen:</strong> $V^W(n,k) = n^k$<br>
+                <strong>Kombination ohne Zurücklegen:</strong> $C(n,k) = \binom{n}{k} = \frac{n!}{k!(n-k)!}$<br>
+                <strong>Kombination mit Zurücklegen:</strong> $C^W(n,k) = \binom{n+k-1}{k}$
+            </div>
+            <div class="tip">
+                <strong>Entscheidungshilfe:</strong><br>
+                1. Ist die Reihenfolge wichtig? → Ja: Variation/Permutation, Nein: Kombination<br>
+                2. Wird zurückgelegt? → Ja: mit Zurücklegen, Nein: ohne
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>6.3 Wahrscheinlichkeitsrechnung</h3>
+            <div class="formula-box important">
+                <strong>Laplace-Wahrscheinlichkeit:</strong>
+                $$P(A) = \frac{\text{günstige Ergebnisse}}{\text{mögliche Ergebnisse}}$$
+                <strong>Komplementärregel:</strong> $P(\bar{A}) = 1 - P(A)$<br>
+                <strong>Additionsregel:</strong> $P(A \cup B) = P(A) + P(B) - P(A \cap B)$<br>
+                <strong>Unabhängige Ereignisse:</strong> $P(A \cap B) = P(A) \cdot P(B)$<br>
+                <strong>Bedingte Wahrscheinlichkeit:</strong> $P(A|B) = \frac{P(A \cap B)}{P(B)}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>6.4 Binomialverteilung</h3>
+            <div class="formula-box">
+                Für eine Bernoulli-Kette mit $n$ Versuchen und Erfolgswahrscheinlichkeit $p$:<br>
+                $$P(X = k) = \binom{n}{k} \cdot p^k \cdot (1-p)^{n-k}$$
+                <strong>Erwartungswert:</strong> $E(X) = \mu = n \cdot p$<br>
+                <strong>Standardabweichung:</strong> $\sigma = \sqrt{n \cdot p \cdot (1-p)}$
+            </div>
+        </div>
+
+        <!-- ÜBUNGEN STATISTIK -->
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Statistik &amp; Wahrscheinlichkeit</div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>Berechne Mittelwert, Median und Spannweite: $3, 7, 5, 9, 2, 8, 5, 6$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Ordne zuerst die Werte, dann berechne.</div><div class="solution-content">Geordnet: $2, 3, 5, 5, 6, 7, 8, 9$<br>$\bar{x} = \frac{45}{8} = 5.625$<br>Median (n=8, gerade): $\frac{5+6}{2} = 5.5$<br>Spannweite: $9 - 2 = 7$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Wie viele Möglichkeiten gibt es, 3 Bücher aus 8 auszuwählen?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Reihenfolge egal, kein Zurücklegen → Kombination.</div><div class="solution-content">$\binom{8}{3} = \frac{8!}{3! \cdot 5!} = \frac{8 \cdot 7 \cdot 6}{3 \cdot 2 \cdot 1} = 56$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Bei einem Würfel: Wie gross ist die Wahrscheinlichkeit, mindestens eine 6 zu werfen bei 4 Würfen?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Gegenwahrscheinlichkeit: $P(\text{keine 6}) = \left(\frac{5}{6}\right)^4$</div><div class="solution-content">$P(\text{mind. eine 6}) = 1 - \left(\frac{5}{6}\right)^4 = 1 - \frac{625}{1296} = \frac{671}{1296} \approx 51.8\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>Berechne die Standardabweichung: $4, 8, 6, 5, 7$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\bar{x} = 6$, dann $(x_i - \bar{x})^2$ für alle berechnen.</div><div class="solution-content">$\bar{x} = 30/5 = 6$<br>Abweichungen²: $4+4+0+1+1 = 10$<br>$s^2 = \frac{10}{4} = 2.5$ (mit $n-1$)<br>$s = \sqrt{2.5} \approx 1.58$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>In einer Urne: 5 rote, 3 blaue, 2 grüne Kugeln. 2 werden gezogen (ohne Zurücklegen). $P$(beide rot)?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$P = \frac{\binom{5}{2}}{\binom{10}{2}}$</div><div class="solution-content">$P = \frac{\binom{5}{2}}{\binom{10}{2}} = \frac{10}{45} = \frac{2}{9} \approx 22.2\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Auf wie viele Arten können 5 Personen in einer Reihe sitzen?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Reihenfolge wichtig → Permutation.</div><div class="solution-content">$5! = 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Ein vierstelliger PIN-Code (0-9). Wie viele Möglichkeiten? Wie hoch die Wahrscheinlichkeit, ihn beim 1. Versuch zu erraten?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Variation mit Zurücklegen: $10^4$</div><div class="solution-content">$10^4 = 10'000$ Möglichkeiten<br>$P = \frac{1}{10'000} = 0.01\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>Ein Multiple-Choice-Test: 10 Fragen, je 4 Antworten (1 richtig). $P$(mind. 7 richtig durch Raten)?</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Binomialverteilung: $n=10$, $p=0.25$. $P(X \geq 7) = P(7) + P(8) + P(9) + P(10)$</div><div class="solution-content">$P(X=k) = \binom{10}{k} \cdot 0.25^k \cdot 0.75^{10-k}$<br>$P(7) \approx 0.00309$, $P(8) \approx 0.000386$, $P(9) \approx 0.0000286$, $P(10) \approx 0.00000095$<br>$P(X \geq 7) \approx 0.0035 \approx 0.35\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>$P(A) = 0.6$, $P(B) = 0.3$, $P(A \cap B) = 0.1$. Berechne $P(A \cup B)$ und prüfe, ob A und B unabhängig sind.</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Additionsregel und Unabhängigkeit: $P(A \cap B) \stackrel{?}{=} P(A) \cdot P(B)$</div><div class="solution-content">$P(A \cup B) = 0.6 + 0.3 - 0.1 = 0.8$<br>$P(A) \cdot P(B) = 0.6 \cdot 0.3 = 0.18 \neq 0.1$<br><strong>A und B sind nicht unabhängig!</strong></div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>Bei einer Qualitätskontrolle sind 2% der Produkte fehlerhaft. Von 50 geprüften Stücken: $E(X)$ und $P(X = 0)$?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Binomialverteilung: $n = 50, p = 0.02$</div><div class="solution-content">$E(X) = np = 50 \cdot 0.02 = 1$<br>$P(X=0) = \binom{50}{0} \cdot 0.02^0 \cdot 0.98^{50} = 0.98^{50} \approx 0.364 = 36.4\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>Zwei Würfel werden geworfen. $P$(Augensumme = 7)?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Zähle alle Paare mit Summe 7: (1,6), (2,5), ...</div><div class="solution-content">Günstig: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) → 6 Paare<br>Gesamt: $6 \cdot 6 = 36$<br>$P = \frac{6}{36} = \frac{1}{6} \approx 16.7\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>Von 20 Losen sind 5 Gewinne. $P$(mindestens 1 Gewinn bei 3 Losen)?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Gegenwahrscheinlichkeit: $P(\text{kein Gewinn}) = \frac{\binom{15}{3}}{\binom{20}{3}}$</div><div class="solution-content">$P(\text{kein Gewinn}) = \frac{\binom{15}{3}}{\binom{20}{3}} = \frac{455}{1140} \approx 0.399$<br>$P(\text{mind. 1}) = 1 - 0.399 = 0.601 \approx 60.1\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Der Boxplot zeigt: Minimum=10, Q1=15, Median=20, Q3=28, Maximum=35. Bestimme den Interquartilsabstand (IQR).</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$IQR = Q_3 - Q_1$</div><div class="solution-content">$IQR = Q_3 - Q_1 = 28 - 15 = 13$<br>Ausreisser-Grenzen: $Q_1 - 1.5 \cdot IQR = -4.5$ und $Q_3 + 1.5 \cdot IQR = 47.5$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Wie viele verschiedene Wörter kann man aus den Buchstaben von «MISSISSIPPI» bilden?</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Permutation mit Wiederholung: $\frac{n!}{n_1! \cdot n_2! \cdot ...}$. M=1, I=4, S=4, P=2.</div><div class="solution-content">$\frac{11!}{1! \cdot 4! \cdot 4! \cdot 2!} = \frac{39'916'800}{1 \cdot 24 \cdot 24 \cdot 2} = \frac{39'916'800}{1'152} = 34'650$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>Ein Medikamententest: $P(\text{krank}) = 0.01$, $P(\text{positiv}|\text{krank}) = 0.99$, $P(\text{positiv}|\text{gesund}) = 0.05$. $P(\text{krank}|\text{positiv})$?</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Satz von Bayes: $P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}$</div><div class="solution-content">$P(+) = P(+|K) \cdot P(K) + P(+|G) \cdot P(G) = 0.99 \cdot 0.01 + 0.05 \cdot 0.99 = 0.0099 + 0.0495 = 0.0594$<br>$P(K|+) = \frac{0.0099}{0.0594} \approx 16.7\%$<br>Überraschend niedrig! (Falsch-Positiv-Problem)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Berechne $\binom{12}{4}$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\binom{12}{4} = \frac{12!}{4! \cdot 8!} = \frac{12 \cdot 11 \cdot 10 \cdot 9}{4!}$</div><div class="solution-content">$\binom{12}{4} = \frac{12 \cdot 11 \cdot 10 \cdot 9}{24} = \frac{11'880}{24} = 495$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Eine faire Münze wird 8-mal geworfen. $P$(genau 5-mal Kopf)?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$B(8; 0.5)$: $P(X=5) = \binom{8}{5} \cdot 0.5^8$</div><div class="solution-content">$P = \binom{8}{5} \cdot 0.5^5 \cdot 0.5^3 = 56 \cdot \frac{1}{256} = \frac{56}{256} = \frac{7}{32} \approx 21.9\%$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>Die Noten einer Klasse: 4, 5, 3, 6, 5, 4, 5, 4, 3, 5. Erstelle eine Häufigkeitstabelle und berechne den Modus.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Zähle jede Note. Modus = häufigster Wert.</div><div class="solution-content">Note 3: 2×, Note 4: 3×, Note 5: 4×, Note 6: 1×<br><strong>Modus = 5</strong> (kommt am häufigsten vor)<br>$\bar{x} = \frac{44}{10} = 4.4$</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>10 Personen sollen in 2 Gruppen zu je 5 aufgeteilt werden. Wie viele Möglichkeiten?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Wähle 5 aus 10 für Gruppe 1. Da die Gruppen gleichwertig: dividiere durch 2!</div><div class="solution-content">$\frac{\binom{10}{5}}{2!} = \frac{252}{2} = 126$<br>(Division durch 2, weil die Gruppen nicht unterscheidbar sind)</div></div></div>
+
+            <div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>Geburtstagsproblem: Wie gross ist die Wahrscheinlichkeit, dass in einer Gruppe von 23 Personen mindestens zwei am gleichen Tag Geburtstag haben?</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Gegenwahrscheinlichkeit: Alle verschiedene Geburtstage.<br>$P(\text{alle verschieden}) = \frac{365}{365} \cdot \frac{364}{365} \cdot \frac{363}{365} \cdots$</div><div class="solution-content">$P(\text{alle verschieden}) = \prod_{k=0}^{22} \frac{365-k}{365} = \frac{365!}{(365-23)! \cdot 365^{23}}$<br>$P(\text{alle verschieden}) \approx 0.4927$<br>$P(\text{mind. gleich}) = 1 - 0.4927 \approx 50.7\%$<br><strong>Überraschend hoch bei nur 23 Personen!</strong></div></div></div>
+        </div>
+    </div>
+</div>
+
+
+<!-- KAPITEL 7: ANALYSIS -->
+<div class="section" id="analysis">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#ede7f6;color:#4527a0;">∫</div>
+        <h2>7. Analysis (Gymnasium)</h2>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>7.1 Folgen &amp; Reihen</h3>
+            <div class="formula-box">
+                <strong>Arithmetische Folge:</strong> $a_n = a_1 + (n-1) \cdot d$<br>
+                Summe: $S_n = \frac{n}{2}(a_1 + a_n) = \frac{n}{2}(2a_1 + (n-1)d)$<br><br>
+                <strong>Geometrische Folge:</strong> $a_n = a_1 \cdot q^{n-1}$<br>
+                Summe: $S_n = a_1 \cdot \frac{q^n - 1}{q - 1}$ (für $q \neq 1$)<br>
+                Unendliche Reihe ($|q| &lt; 1$): $S_\infty = \frac{a_1}{1 - q}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>7.2 Grenzwerte</h3>
+            <div class="formula-box">
+                <strong>Wichtige Grenzwerte:</strong><br>
+                $\lim_{n \to \infty} \frac{1}{n} = 0$ &emsp;
+                $\lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e \approx 2.71828$<br>
+                $\lim_{x \to 0} \frac{\sin x}{x} = 1$ &emsp;
+                $\lim_{x \to \infty} \frac{P(x)}{e^x} = 0$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>7.3 Differentialrechnung</h3>
+            <div class="definition">
+                Die <strong>Ableitung</strong> $f'(x)$ gibt die momentane Änderungsrate an:
+                $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+            </div>
+            <div class="formula-box important">
+                <strong>Ableitungsregeln:</strong><br>
+                <table class="formula-table">
+                    <tr><th>Regel</th><th>Funktion</th><th>Ableitung</th></tr>
+                    <tr><td>Konstante</td><td>$c$</td><td>$0$</td></tr>
+                    <tr><td>Potenzregel</td><td>$x^n$</td><td>$n \cdot x^{n-1}$</td></tr>
+                    <tr><td>Faktorregel</td><td>$c \cdot f(x)$</td><td>$c \cdot f'(x)$</td></tr>
+                    <tr><td>Summenregel</td><td>$f(x) + g(x)$</td><td>$f'(x) + g'(x)$</td></tr>
+                    <tr><td>Produktregel</td><td>$f(x) \cdot g(x)$</td><td>$f'(x)g(x) + f(x)g'(x)$</td></tr>
+                    <tr><td>Quotientenregel</td><td>$\frac{f(x)}{g(x)}$</td><td>$\frac{f'g - fg'}{g^2}$</td></tr>
+                    <tr><td>Kettenregel</td><td>$f(g(x))$</td><td>$f'(g(x)) \cdot g'(x)$</td></tr>
+                </table>
+            </div>
+            <div class="formula-box">
+                <strong>Wichtige Ableitungen:</strong><br>
+                $(e^x)' = e^x$ &emsp; $(\ln x)' = \frac{1}{x}$ &emsp; $(a^x)' = a^x \cdot \ln a$<br>
+                $(\sin x)' = \cos x$ &emsp; $(\cos x)' = -\sin x$ &emsp; $(\tan x)' = \frac{1}{\cos^2 x}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>7.4 Kurvendiskussion</h3>
+            <div class="formula-box important">
+                <strong>Extremstellen:</strong> Notwendig: $f'(x_0) = 0$<br>
+                Hinreichend: $f''(x_0) &lt; 0$ → Maximum, $f''(x_0) &gt; 0$ → Minimum<br><br>
+                <strong>Wendepunkte:</strong> Notwendig: $f''(x_0) = 0$, Hinreichend: $f'''(x_0) \neq 0$<br><br>
+                <strong>Tangente:</strong> $y = f'(x_0)(x - x_0) + f(x_0)$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>7.5 Integralrechnung</h3>
+            <div class="formula-box important">
+                <strong>Hauptsatz der Analysis:</strong>
+                $$\int_a^b f(x)\,dx = F(b) - F(a) = [F(x)]_a^b$$
+                <strong>Wichtige Stammfunktionen:</strong><br>
+                <table class="formula-table">
+                    <tr><th>$f(x)$</th><th>$F(x)$</th></tr>
+                    <tr><td>$x^n$ ($n \neq -1$)</td><td>$\frac{x^{n+1}}{n+1}$</td></tr>
+                    <tr><td>$\frac{1}{x}$</td><td>$\ln|x|$</td></tr>
+                    <tr><td>$e^x$</td><td>$e^x$</td></tr>
+                    <tr><td>$\sin x$</td><td>$-\cos x$</td></tr>
+                    <tr><td>$\cos x$</td><td>$\sin x$</td></tr>
+                    <tr><td>$e^{ax}$</td><td>$\frac{1}{a}e^{ax}$</td></tr>
+                </table><br>
+                <strong>Partielle Integration:</strong> $\int u \cdot v'\,dx = u \cdot v - \int u' \cdot v\,dx$<br>
+                <strong>Substitution:</strong> $\int f(g(x)) \cdot g'(x)\,dx = F(g(x)) + C$
+            </div>
+        </div>
+
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Analysis</div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>Leite ab: $f(x) = 3x^4 - 2x^3 + 5x - 7$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Potenzregel: $(x^n)' = nx^{n-1}$</div><div class="solution-content">$f'(x) = 12x^3 - 6x^2 + 5$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Leite ab: $f(x) = (2x+1)^5$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Kettenregel: äussere · innere Ableitung</div><div class="solution-content">$f'(x) = 5(2x+1)^4 \cdot 2 = 10(2x+1)^4$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Leite ab: $f(x) = x^2 \cdot e^x$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Produktregel: $(uv)' = u'v + uv'$</div><div class="solution-content">$f'(x) = 2xe^x + x^2e^x = e^x(x^2 + 2x)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>Kurvendiskussion: $f(x) = x^3 - 3x^2 + 4$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Ableitungen bilden, Nullstellen, Extrema prüfen</div><div class="solution-content">$f'=3x(x-2)$, Max bei $(0|4)$, Min bei $(2|0)$, WP bei $(1|2)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>Berechne: $\int_0^3 (x^2 + 1)\,dx$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$F(x) = \frac{x^3}{3} + x$</div><div class="solution-content">$[\frac{x^3}{3}+x]_0^3 = 9+3 = 12$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Fläche zwischen $f(x)=x^2$ und $g(x)=4$ auf $[-2,2]$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$A = \int_{-2}^{2}(4-x^2)\,dx$</div><div class="solution-content">$A = \frac{32}{3} \approx 10.67$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Tangente an $f(x) = \ln(x)$ bei $x = e$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$f'(e) = \frac{1}{e}$, $f(e) = 1$</div><div class="solution-content">$y = \frac{x}{e}$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>$\int x \cdot e^x\,dx$ (partielle Integration)</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$u = x$, $v' = e^x$</div><div class="solution-content">$= xe^x - e^x + C = e^x(x-1) + C$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>Leite ab: $f(x) = \frac{x^2+1}{x-1}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Quotientenregel: $\frac{f'g-fg'}{g^2}$</div><div class="solution-content">$f'(x) = \frac{x^2-2x-1}{(x-1)^2}$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>$\sum_{k=0}^{\infty}(\frac{2}{3})^k = ?$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Geometrische Reihe: $\frac{1}{1-q}$</div><div class="solution-content">$S = \frac{1}{1-\frac{2}{3}} = 3$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>$\lim_{x \to 0} \frac{\sin(3x)}{x}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$= 3 \cdot \frac{\sin(3x)}{3x}$</div><div class="solution-content">$= 3 \cdot 1 = 3$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>$\int_0^{\pi}\sin(x)\,dx$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$F(x) = -\cos(x)$</div><div class="solution-content">$= -\cos(\pi)+\cos(0) = 1+1 = 2$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Leite ab: $f(x) = \sin(x^2)$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Kettenregel: äussere = cos, innere = 2x</div><div class="solution-content">$f'(x) = 2x\cos(x^2)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Monotonie von $f(x) = x \cdot e^{-x}$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Produktregel, dann Vorzeichenwechsel</div><div class="solution-content">$f'(x) = e^{-x}(1-x)$. Max bei $(1, e^{-1})$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>$\int_1^e \frac{1}{x}\,dx$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Stammfunktion = $\ln|x|$</div><div class="solution-content">$= \ln e - \ln 1 = 1 - 0 = 1$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Substitution: $\int_0^1 2x \cdot e^{x^2}\,dx$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$u = x^2$, $du = 2x\,dx$</div><div class="solution-content">$= [e^u]_0^1 = e - 1 \approx 1.718$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Arithm. Folge: $a_1=5$, $d=3$. $a_{20}$, $S_{20}$?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$a_n = a_1+(n-1)d$, $S_n=\frac{n}{2}(a_1+a_n)$</div><div class="solution-content">$a_{20}=62$, $S_{20}=670$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>Rotationsvolumen: $f(x)=\sqrt{x}$ um x-Achse, $[0,4]$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$V = \pi\int_0^4 x\,dx$</div><div class="solution-content">$V = 8\pi \approx 25.13$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>$\int_0^{\infty} e^{-x}\,dx$ konvergent?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\lim_{b\to\infty}[-e^{-x}]_0^b$</div><div class="solution-content">Konvergent, Wert = 1</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>L'Hôpital: $\lim_{x\to 0}\frac{e^x-1-x}{x^2}$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">L'Hôpital zweimal anwenden</div><div class="solution-content">1×: $\frac{e^x-1}{2x}$ 2×: $\frac{e^x}{2} = \frac{1}{2}$</div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- KAPITEL 8: VEKTORGEOMETRIE -->
+<div class="section" id="vektoren">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#e1f5fe;color:#0277bd;">➡️</div>
+        <h2>8. Vektorgeometrie (Gymnasium)</h2>
+        <span class="tag tag-gym">Gym</span>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection">
+            <h3>8.1 Vektoren – Grundlagen</h3>
+            <div class="formula-box important">
+                <strong>Vektor:</strong> $\vec{a} = \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix}$<br><br>
+                <strong>Verbindungsvektor:</strong> $\vec{AB} = \vec{b} - \vec{a}$<br><br>
+                <strong>Betrag:</strong> $|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$<br><br>
+                <strong>Einheitsvektor:</strong> $\vec{e}_a = \frac{\vec{a}}{|\vec{a}|}$ &emsp;
+                <strong>Mittelpunkt:</strong> $M = \frac{\vec{a}+\vec{b}}{2}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>8.2 Skalarprodukt</h3>
+            <div class="formula-box important">
+                $$\vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\vec{a}||\vec{b}|\cos(\varphi)$$
+                <strong>Winkel:</strong> $\cos\varphi = \frac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}$ &emsp;
+                <strong>Orthogonalität:</strong> $\vec{a} \perp \vec{b} \Leftrightarrow \vec{a}\cdot\vec{b} = 0$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>8.3 Kreuzprodukt</h3>
+            <div class="formula-box">
+                $$\vec{a} \times \vec{b} = \begin{pmatrix} a_2b_3-a_3b_2 \\ a_3b_1-a_1b_3 \\ a_1b_2-a_2b_1 \end{pmatrix}$$
+                Steht senkrecht auf $\vec{a}$ und $\vec{b}$. $|\vec{a}\times\vec{b}| = |\vec{a}||\vec{b}|\sin\varphi$ = Fläche des Parallelogramms.
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>8.4 Geraden &amp; Ebenen im Raum</h3>
+            <div class="formula-box important">
+                <strong>Gerade (Parameterform):</strong> $g: \vec{x} = \vec{p} + t\vec{u}$<br><br>
+                <strong>Ebene (Parameterform):</strong> $E: \vec{x} = \vec{p} + s\vec{u} + t\vec{v}$<br>
+                <strong>Ebene (Normalenform):</strong> $\vec{n} \cdot (\vec{x}-\vec{p}) = 0$<br>
+                <strong>Ebene (Koordinatenform):</strong> $ax + by + cz = d$<br>
+                Normalenvektor: $\vec{n} = \vec{u} \times \vec{v}$
+            </div>
+        </div>
+
+        <div class="subsection">
+            <h3>8.5 Abstände</h3>
+            <div class="formula-box">
+                <strong>Punkt–Gerade:</strong> $d = \frac{|\vec{AP} \times \vec{u}|}{|\vec{u}|}$<br><br>
+                <strong>Punkt–Ebene:</strong> $d = \frac{|ax_0 + by_0 + cz_0 - d|}{\sqrt{a^2+b^2+c^2}}$
+            </div>
+        </div>
+
+        <div class="exercises-container">
+            <div class="exercises-title">✏️ Übungsaufgaben – Vektorgeometrie</div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">1</span><span>$\vec{a}=(3,-1,2)$, $\vec{b}=(1,4,-3)$. Berechne $\vec{a}+\vec{b}$, $2\vec{a}-\vec{b}$, $|\vec{a}|$.</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Komponentenweise rechnen</div><div class="solution-content">$\vec{a}+\vec{b}=(4,3,-1)$, $2\vec{a}-\vec{b}=(5,-6,7)$, $|\vec{a}|=\sqrt{14}$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">2</span><span>Skalarprodukt und Winkel: $\vec{a}=(1,2,3)$, $\vec{b}=(4,-5,6)$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\vec{a}\cdot\vec{b} = 1\cdot4+2\cdot(-5)+3\cdot6$</div><div class="solution-content">$\vec{a}\cdot\vec{b}=12$, $\varphi\approx 68.6°$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">3</span><span>Sind $(2,-3,1)$ und $(1,2,4)$ orthogonal?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Skalarprodukt = 0?</div><div class="solution-content">$2-6+4=0$ → Ja, orthogonal!</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">4</span><span>Kreuzprodukt: $\vec{a}=(1,2,3) \times \vec{b}=(4,5,6)$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Schema: $(a_2b_3-a_3b_2, a_3b_1-a_1b_3, a_1b_2-a_2b_1)$</div><div class="solution-content">$= (-3, 6, -3)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">5</span><span>Geradengleichung durch $A(1,2,3)$ und $B(4,0,-1)$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\vec{u} = \vec{AB}$</div><div class="solution-content">$g: \vec{x}=(1,2,3)+t(3,-2,-4)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">6</span><span>Ebene durch $A(1,0,0)$, $B(0,2,0)$, $C(0,0,3)$ in Koordinatenform</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\vec{n} = \vec{AB} \times \vec{AC}$</div><div class="solution-content">$6x+3y+2z=6$ (oder $\frac{x}{1}+\frac{y}{2}+\frac{z}{3}=1$)</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">7</span><span>Abstand $P(3,1,-2)$ von Ebene $2x-y+2z=4$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Hesse'sche Normalform</div><div class="solution-content">$d = \frac{|6-1-4-4|}{\sqrt{4+1+4}} = \frac{3}{3} = 1$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">8</span><span>Schneiden sich $g:(1,2,3)+t(1,0,-1)$ und $h:(3,2,1)+s(0,1,1)$?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Gleichsetzen: 3 Gleichungen, 2 Unbekannte</div><div class="solution-content">$t=2, s=0$. Schnittpunkt: $(3,2,1)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">9</span><span>Fläche Dreieck $A(1,0,0)$, $B(0,1,0)$, $C(0,0,1)$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$A = \frac{1}{2}|\vec{AB}\times\vec{AC}|$</div><div class="solution-content">$\vec{AB}\times\vec{AC}=(1,1,1)$, $A=\frac{\sqrt{3}}{2}\approx 0.87$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">10</span><span>Schnittpunkt Gerade $(1,0,2)+t(2,1,-1)$ mit Ebene $x+y+z=6$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Parameterform in Ebenengleichung einsetzen</div><div class="solution-content">$t=\frac{3}{2}$, Punkt: $(4, 1.5, 0.5)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">11</span><span>Spiegle $P(3,1,-2)$ an der xy-Ebene ($z=0$)</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">z-Koordinate negieren</div><div class="solution-content">$P'=(3,1,2)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">12</span><span>Vektor senkrecht auf $(1,1,0)$ und $(0,1,1)$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Kreuzprodukt!</div><div class="solution-content">$= (1,-1,1)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">13</span><span>Liegt $P(2,3,1)$ in $E: 2x-y+3z=4$?</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Koordinaten einsetzen</div><div class="solution-content">$4-3+3=4$ ✓ → Ja!</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">14</span><span>Schnittwinkel: $E_1: x+y+z=3$ und $E_2: 2x-y=1$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\cos\alpha = \frac{|\vec{n_1}\cdot\vec{n_2}|}{|\vec{n_1}||\vec{n_2}|}$</div><div class="solution-content">$\cos\alpha = \frac{1}{\sqrt{15}} \approx 0.258$, $\alpha\approx 75°$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">15</span><span>Mittelpunkt und Länge: $P(1,2,3)$ und $Q(4,6,3)$</span><span class="exercise-difficulty diff-easy">Leicht</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$M=\frac{P+Q}{2}$, $|PQ|=|\vec{PQ}|$</div><div class="solution-content">$M=(2.5,4,3)$, $|PQ|=5$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">16</span><span>Lotfusspunkt auf $g:(1,0,0)+t(1,1,0)$ für $P(3,1,2)$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$\vec{PF}\cdot\vec{u}=0$</div><div class="solution-content">$t=\frac{3}{2}$, $F=(2.5,1.5,0)$, Abstand $\approx 2.12$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">17</span><span>Spatprodukt: $\vec{a}=(1,0,0)$, $\vec{b}=(0,2,0)$, $\vec{c}=(1,1,3)$</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$V=|\vec{a}\cdot(\vec{b}\times\vec{c})|$</div><div class="solution-content">$\vec{b}\times\vec{c}=(6,0,-2)$, $V=|6|=6$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">18</span><span>Schnittgerade: $E_1:x+y=2$ und $E_2:y+z=3$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Setze $y=t$ und löse nach $x$ und $z$</div><div class="solution-content">$g: \vec{x}=(2,0,3)+t(-1,1,-1)$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">19</span><span>Parallelogramm mit $\vec{a}=(2,1,0)$ und $\vec{b}=(0,1,3)$. Fläche?</span><span class="exercise-difficulty diff-medium">Mittel</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">$A = |\vec{a}\times\vec{b}|$</div><div class="solution-content">$\vec{a}\times\vec{b}=(3,-6,2)$, $A=\sqrt{9+36+4}=7$</div></div></div>
+<div class="exercise"><div class="exercise-header" onclick="toggleExercise(this)"><span class="exercise-num">20</span><span>Spiegle $P(1,2,3)$ an Ebene $x+y+z=6$</span><span class="exercise-difficulty diff-hard">Schwer</span></div><div class="exercise-content"><button class="hint-btn" onclick="toggleHint(this)">💡 Tipp</button><button class="solution-btn" onclick="toggleSolution(this)">✅ Lösung</button><div class="hint-content">Lotgerade, Lotfusspunkt, $P'=2F-P$</div><div class="solution-content">$P$ liegt auf Ebene ($1+2+3=6$), also $P'=P=(1,2,3)$</div></div></div>
+        </div>
+    </div>
+</div>
+
+<!-- FORMELSAMMLUNG -->
+<div class="section" id="formelsammlung">
+    <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-icon" style="background:#fff8e1;color:#f57f17;">📐</div>
+        <h2>📐 Grosse Formelsammlung</h2>
+        <span class="toggle">▼</span>
+    </div>
+    <div class="section-body">
+
+        <div class="subsection"><h3>Arithmetik &amp; Zahlen</h3>
+        <table class="formula-table"><tr><th>Thema</th><th>Formel</th></tr>
+<tr><td>Bruch-Addition</td><td>$\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd}$</td></tr>
+<tr><td>Bruch-Multiplikation</td><td>$\frac{a}{b}\cdot\frac{c}{d}=\frac{ac}{bd}$</td></tr>
+<tr><td>Bruch-Division</td><td>$\frac{a}{b}:\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}$</td></tr>
+<tr><td>Prozent (Prozentwert)</td><td>$W = G \cdot \frac{p}{100}$</td></tr>
+<tr><td>Zinseszins</td><td>$K_n = K_0\cdot(1+\frac{p}{100})^n$</td></tr>
+<tr><td>Potenzgesetz</td><td>$a^m\cdot a^n=a^{m+n}$</td></tr>
+<tr><td>Potenzgesetz</td><td>$\frac{a^m}{a^n}=a^{m-n}$</td></tr>
+<tr><td>Potenzgesetz</td><td>$(a^m)^n=a^{mn}$</td></tr>
+<tr><td>Negative Potenz</td><td>$a^{-n}=\frac{1}{a^n}$</td></tr>
+<tr><td>Wurzel als Potenz</td><td>$\sqrt[n]{a}=a^{\frac{1}{n}}$</td></tr>
+<tr><td>Logarithmus</td><td>$\log_b(uv)=\log_b u+\log_b v$</td></tr>
+<tr><td>Basiswechsel</td><td>$\log_b x=\frac{\ln x}{\ln b}$</td></tr>
+<tr><td>kgV</td><td>$\text{kgV}(a,b)=\frac{|ab|}{\text{ggT}(a,b)}$</td></tr>
+</table></div>
+        <div class="subsection"><h3>Algebra</h3>
+        <table class="formula-table"><tr><th>Thema</th><th>Formel</th></tr>
+<tr><td>1. Binomische Formel</td><td>$(a+b)^2 = a^2+2ab+b^2$</td></tr>
+<tr><td>2. Binomische Formel</td><td>$(a-b)^2 = a^2-2ab+b^2$</td></tr>
+<tr><td>3. Binomische Formel</td><td>$(a+b)(a-b) = a^2-b^2$</td></tr>
+<tr><td>Quadratische Formel</td><td>$x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$</td></tr>
+<tr><td>Diskriminante</td><td>$D = b^2-4ac$</td></tr>
+<tr><td>Satz von Vieta</td><td>$x_1+x_2=-p$, $x_1\cdot x_2=q$</td></tr>
+<tr><td>Binomialkoeffizient</td><td>$\binom{n}{k}=\frac{n!}{k!(n-k)!}$</td></tr>
+</table></div>
+        <div class="subsection"><h3>Geometrie</h3>
+        <table class="formula-table"><tr><th>Figur / Körper</th><th>Fläche / Volumen</th></tr>
+<tr><td>Dreieck</td><td>$A=\frac{1}{2}gh$ &emsp; $A=\frac{1}{2}ab\sin\gamma$</td></tr>
+<tr><td>Heron</td><td>$A=\sqrt{s(s-a)(s-b)(s-c)}$, $s=\frac{a+b+c}{2}$</td></tr>
+<tr><td>Pythagoras</td><td>$a^2+b^2=c^2$</td></tr>
+<tr><td>Rechteck</td><td>$A=ab$, $U=2(a+b)$, $d=\sqrt{a^2+b^2}$</td></tr>
+<tr><td>Trapez</td><td>$A=\frac{(a+c)}{2}\cdot h$</td></tr>
+<tr><td>Kreis</td><td>$U=2\pi r$, $A=\pi r^2$</td></tr>
+<tr><td>Kreissektor</td><td>$A=\frac{\alpha}{360°}\pi r^2$, $b=\frac{\alpha}{360°}2\pi r$</td></tr>
+<tr><td>Zylinder</td><td>$V=\pi r^2h$, $M=2\pi rh$, $O=2\pi r(r+h)$</td></tr>
+<tr><td>Kegel</td><td>$V=\frac{1}{3}\pi r^2h$, $M=\pi rs$</td></tr>
+<tr><td>Kugel</td><td>$V=\frac{4}{3}\pi r^3$, $O=4\pi r^2$</td></tr>
+<tr><td>Pyramide</td><td>$V=\frac{1}{3}Gh$</td></tr>
+<tr><td>Ähnlichkeit</td><td>Längen: $k$, Flächen: $k^2$, Volumen: $k^3$</td></tr>
+</table></div>
+        <div class="subsection"><h3>Funktionen</h3>
+        <table class="formula-table"><tr><th>Typ</th><th>Formel / Eigenschaft</th></tr>
+<tr><td>Lineare Funktion</td><td>$f(x)=mx+q$, $m=\frac{\Delta y}{\Delta x}$</td></tr>
+<tr><td>Senkrechte Geraden</td><td>$m_1 \cdot m_2=-1$</td></tr>
+<tr><td>Quadratische (Scheitel)</td><td>$f(x)=a(x-x_S)^2+y_S$</td></tr>
+<tr><td>Scheitelpunkt</td><td>$x_S=-\frac{b}{2a}$</td></tr>
+<tr><td>Exponentialfunktion</td><td>$f(x)=c\cdot a^x$ oder $c\cdot e^{kx}$</td></tr>
+<tr><td>Verdopplungszeit</td><td>$T_2=\frac{\ln 2}{k}$</td></tr>
+<tr><td>Halbwertszeit</td><td>$T_{1/2}=\frac{\ln 2}{|k|}$</td></tr>
+</table></div>
+        <div class="subsection"><h3>Trigonometrie</h3>
+        <table class="formula-table"><tr><th>Thema</th><th>Formel</th></tr>
+<tr><td>Sinus</td><td>$\sin\alpha=\frac{\text{Gegenkathete}}{\text{Hypotenuse}}$</td></tr>
+<tr><td>Kosinus</td><td>$\cos\alpha=\frac{\text{Ankathete}}{\text{Hypotenuse}}$</td></tr>
+<tr><td>Tangens</td><td>$\tan\alpha=\frac{\sin\alpha}{\cos\alpha}$</td></tr>
+<tr><td>Pythagoras trig.</td><td>$\sin^2\alpha+\cos^2\alpha=1$</td></tr>
+<tr><td>Sinussatz</td><td>$\frac{a}{\sin\alpha}=\frac{b}{\sin\beta}=\frac{c}{\sin\gamma}$</td></tr>
+<tr><td>Kosinussatz</td><td>$c^2=a^2+b^2-2ab\cos\gamma$</td></tr>
+<tr><td>Bogenmass</td><td>$\text{rad}=\frac{\text{Grad}}{180°}\cdot\pi$</td></tr>
+<tr><td>Doppelwinkel sin</td><td>$\sin(2\alpha)=2\sin\alpha\cos\alpha$</td></tr>
+<tr><td>Doppelwinkel cos</td><td>$\cos(2\alpha)=\cos^2\alpha-\sin^2\alpha$</td></tr>
+</table></div>
+        <div class="subsection"><h3>Statistik &amp; Wahrscheinlichkeit</h3>
+        <table class="formula-table"><tr><th>Thema</th><th>Formel</th></tr>
+<tr><td>Mittelwert</td><td>$\bar{x}=\frac{1}{n}\sum x_i$</td></tr>
+<tr><td>Varianz</td><td>$s^2=\frac{1}{n-1}\sum(x_i-\bar{x})^2$</td></tr>
+<tr><td>Standardabweichung</td><td>$s=\sqrt{s^2}$</td></tr>
+<tr><td>Laplace</td><td>$P(A)=\frac{|A|}{|\Omega|}$</td></tr>
+<tr><td>Komplementär</td><td>$P(\bar{A})=1-P(A)$</td></tr>
+<tr><td>Addition</td><td>$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</td></tr>
+<tr><td>Binomialverteilung</td><td>$P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$</td></tr>
+<tr><td>Erwartungswert Binom.</td><td>$E(X)=np$</td></tr>
+<tr><td>Bayes</td><td>$P(A|B)=\frac{P(B|A)\cdot P(A)}{P(B)}$</td></tr>
+</table></div>
+        <div class="subsection"><h3>Analysis</h3>
+        <table class="formula-table"><tr><th>Thema</th><th>Formel</th></tr>
+<tr><td>Arithm. Folge</td><td>$a_n=a_1+(n-1)d$, $S_n=\frac{n}{2}(a_1+a_n)$</td></tr>
+<tr><td>Geom. Folge</td><td>$a_n=a_1 q^{n-1}$, $S_\infty=\frac{a_1}{1-q}$</td></tr>
+<tr><td>Potenzregel</td><td>$(x^n)'=nx^{n-1}$</td></tr>
+<tr><td>Produktregel</td><td>$(fg)'=f'g+fg'$</td></tr>
+<tr><td>Quotientenregel</td><td>$(\frac{f}{g})'=\frac{f'g-fg'}{g^2}$</td></tr>
+<tr><td>Kettenregel</td><td>$(f(g(x)))'=f'(g(x))\cdot g'(x)$</td></tr>
+<tr><td>Hauptsatz</td><td>$\int_a^b f(x)dx=F(b)-F(a)$</td></tr>
+<tr><td>Part. Integration</td><td>$\int uv'dx=uv-\int u'vdx$</td></tr>
+</table></div>
+        <div class="subsection"><h3>Vektorgeometrie</h3>
+        <table class="formula-table"><tr><th>Thema</th><th>Formel</th></tr>
+<tr><td>Betrag</td><td>$|\vec{a}|=\sqrt{a_1^2+a_2^2+a_3^2}$</td></tr>
+<tr><td>Skalarprodukt</td><td>$\vec{a}\cdot\vec{b}=a_1b_1+a_2b_2+a_3b_3$</td></tr>
+<tr><td>Winkel</td><td>$\cos\varphi=\frac{\vec{a}\cdot\vec{b}}{|\vec{a}||\vec{b}|}$</td></tr>
+<tr><td>Punkt-Ebene Abstand</td><td>$d=\frac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}}$</td></tr>
+<tr><td>Dreiecksfläche</td><td>$A=\frac{1}{2}|\vec{AB}\times\vec{AC}|$</td></tr>
+<tr><td>Spatprodukt</td><td>$V=|\vec{a}\cdot(\vec{b}\times\vec{c})|$</td></tr>
+</table></div>
+    </div>
+</div>
+
+<div style="text-align:center;padding:40px 20px;color:var(--text-light);font-size:0.9em;">
+    <p>🇨🇭 Erstellt für Sekundarstufe A &amp; Gymnasium Kanton Zürich</p>
+    <p>Basierend auf Lehrplan 21 &amp; Mathematik-Fachbüchern</p>
+    <p style="margin-top:10px;">8 Themen · 160 Übungsaufgaben · Komplette Formelsammlung</p>
+</div>
+
+</div> <!-- end container -->
+
+<script>
+function toggleSection(header) {
+    header.classList.toggle("open");
+    const body = header.nextElementSibling;
+    body.classList.toggle("open");
+    if (body.classList.contains("open")) {
+        if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([body]).catch(function(err){console.log(err)});
+        }
+    }
+}
+
+function toggleExercise(header) {
+    const content = header.nextElementSibling;
+    content.classList.toggle("open");
+    if (content.classList.contains("open") && window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([content]).catch(function(err){console.log(err)});
+    }
+}
+
+function toggleHint(btn) {
+    const hint = btn.parentElement.querySelector(".hint-content");
+    hint.classList.toggle("open");
+    if (hint.classList.contains("open") && window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([hint]).catch(function(err){console.log(err)});
+    }
+}
+
+function toggleSolution(btn) {
+    const sol = btn.parentElement.querySelector(".solution-content");
+    sol.classList.toggle("open");
+    if (sol.classList.contains("open") && window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([sol]).catch(function(err){console.log(err)});
+    }
+}
+
+// Smooth scroll for navigation
+document.querySelectorAll(".nav-btn").forEach(function(btn) {
+    btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+            const header = target.querySelector(".section-header");
+            const body = target.querySelector(".section-body");
+            if (!body.classList.contains("open")) {
+                header.classList.add("open");
+                body.classList.add("open");
+                if (window.MathJax && MathJax.typesetPromise) {
+                    MathJax.typesetPromise([body]).catch(function(err){console.log(err)});
+                }
+            }
+            target.scrollIntoView({behavior: "smooth", block: "start"});
+        }
+    });
+});
+</script>
+
+</body>
+</html>
